@@ -26,6 +26,7 @@ public class HomePageFragment extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel40 = new javax.swing.JLabel();
         jScrollPane2 = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
@@ -34,20 +35,27 @@ public class HomePageFragment extends javax.swing.JPanel {
         mainBackgroundPanels6 = new com.mycompany.techtrouble.MainBackgroundPanels();
         jLabel22 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        jLabel38 = new javax.swing.JLabel();
         mainBackgroundPanels4 = new com.mycompany.techtrouble.MainBackgroundPanels();
         jLabel23 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
+        jLabel37 = new javax.swing.JLabel();
         mainBackgroundPanels7 = new com.mycompany.techtrouble.MainBackgroundPanels();
         jLabel21 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
+        jLabel39 = new javax.swing.JLabel();
         mainBackgroundPanels5 = new com.mycompany.techtrouble.MainBackgroundPanels();
         jLabel20 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
+        jLabel41 = new javax.swing.JLabel();
         reportProblemPanel1 = new com.mycompany.techtrouble.ReportProblemPanel();
         reportProblemButton1 = new com.mycompany.techtrouble.ReportProblemButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel29 = new javax.swing.JLabel();
         jLabel30 = new javax.swing.JLabel();
+
+        jLabel40.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
+        jLabel40.setText("0");
 
         jPanel2.setBackground(new java.awt.Color(224, 236, 255));
 
@@ -68,21 +76,31 @@ public class HomePageFragment extends javax.swing.JPanel {
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Pendings .png"))); // NOI18N
 
+        jLabel38.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
+        jLabel38.setText("0");
+
         javax.swing.GroupLayout mainBackgroundPanels6Layout = new javax.swing.GroupLayout(mainBackgroundPanels6);
         mainBackgroundPanels6.setLayout(mainBackgroundPanels6Layout);
         mainBackgroundPanels6Layout.setHorizontalGroup(
             mainBackgroundPanels6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(mainBackgroundPanels6Layout.createSequentialGroup()
                 .addGap(27, 27, 27)
-                .addComponent(jLabel22)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 160, Short.MAX_VALUE)
-                .addComponent(jLabel2)
-                .addGap(27, 27, 27))
+                .addGroup(mainBackgroundPanels6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(mainBackgroundPanels6Layout.createSequentialGroup()
+                        .addComponent(jLabel38)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(mainBackgroundPanels6Layout.createSequentialGroup()
+                        .addComponent(jLabel22)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel2)
+                        .addGap(27, 27, 27))))
         );
         mainBackgroundPanels6Layout.setVerticalGroup(
             mainBackgroundPanels6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mainBackgroundPanels6Layout.createSequentialGroup()
-                .addContainerGap(90, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(jLabel38)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
                 .addGroup(mainBackgroundPanels6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel22, javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.TRAILING))
@@ -95,21 +113,31 @@ public class HomePageFragment extends javax.swing.JPanel {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/MyReportsIcon.png"))); // NOI18N
 
+        jLabel37.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
+        jLabel37.setText("0");
+
         javax.swing.GroupLayout mainBackgroundPanels4Layout = new javax.swing.GroupLayout(mainBackgroundPanels4);
         mainBackgroundPanels4.setLayout(mainBackgroundPanels4Layout);
         mainBackgroundPanels4Layout.setHorizontalGroup(
             mainBackgroundPanels4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(mainBackgroundPanels4Layout.createSequentialGroup()
                 .addGap(26, 26, 26)
-                .addComponent(jLabel23)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(25, 25, 25))
+                .addGroup(mainBackgroundPanels4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(mainBackgroundPanels4Layout.createSequentialGroup()
+                        .addComponent(jLabel37)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(mainBackgroundPanels4Layout.createSequentialGroup()
+                        .addComponent(jLabel23)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(jLabel1)
+                        .addGap(25, 25, 25))))
         );
         mainBackgroundPanels4Layout.setVerticalGroup(
             mainBackgroundPanels4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mainBackgroundPanels4Layout.createSequentialGroup()
-                .addContainerGap(91, Short.MAX_VALUE)
+                .addContainerGap(9, Short.MAX_VALUE)
+                .addComponent(jLabel37)
+                .addGap(18, 18, 18)
                 .addGroup(mainBackgroundPanels4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel23)
                     .addComponent(jLabel1))
@@ -122,21 +150,31 @@ public class HomePageFragment extends javax.swing.JPanel {
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/InProgress.png"))); // NOI18N
 
+        jLabel39.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
+        jLabel39.setText("0");
+
         javax.swing.GroupLayout mainBackgroundPanels7Layout = new javax.swing.GroupLayout(mainBackgroundPanels7);
         mainBackgroundPanels7.setLayout(mainBackgroundPanels7Layout);
         mainBackgroundPanels7Layout.setHorizontalGroup(
             mainBackgroundPanels7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(mainBackgroundPanels7Layout.createSequentialGroup()
                 .addGap(26, 26, 26)
-                .addComponent(jLabel21)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 150, Short.MAX_VALUE)
-                .addComponent(jLabel4)
-                .addGap(30, 30, 30))
+                .addGroup(mainBackgroundPanels7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(mainBackgroundPanels7Layout.createSequentialGroup()
+                        .addComponent(jLabel39)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(mainBackgroundPanels7Layout.createSequentialGroup()
+                        .addComponent(jLabel21)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 144, Short.MAX_VALUE)
+                        .addComponent(jLabel4)
+                        .addGap(30, 30, 30))))
         );
         mainBackgroundPanels7Layout.setVerticalGroup(
             mainBackgroundPanels7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mainBackgroundPanels7Layout.createSequentialGroup()
-                .addContainerGap(85, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(jLabel39)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 15, Short.MAX_VALUE)
                 .addGroup(mainBackgroundPanels7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel4)
                     .addComponent(jLabel21))
@@ -149,21 +187,31 @@ public class HomePageFragment extends javax.swing.JPanel {
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Resolve.png"))); // NOI18N
 
+        jLabel41.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
+        jLabel41.setText("0");
+
         javax.swing.GroupLayout mainBackgroundPanels5Layout = new javax.swing.GroupLayout(mainBackgroundPanels5);
         mainBackgroundPanels5.setLayout(mainBackgroundPanels5Layout);
         mainBackgroundPanels5Layout.setHorizontalGroup(
             mainBackgroundPanels5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(mainBackgroundPanels5Layout.createSequentialGroup()
                 .addGap(26, 26, 26)
-                .addComponent(jLabel20)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 169, Short.MAX_VALUE)
-                .addComponent(jLabel3)
-                .addGap(27, 27, 27))
+                .addGroup(mainBackgroundPanels5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(mainBackgroundPanels5Layout.createSequentialGroup()
+                        .addComponent(jLabel41)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(mainBackgroundPanels5Layout.createSequentialGroup()
+                        .addComponent(jLabel20)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 169, Short.MAX_VALUE)
+                        .addComponent(jLabel3)
+                        .addGap(27, 27, 27))))
         );
         mainBackgroundPanels5Layout.setVerticalGroup(
             mainBackgroundPanels5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, mainBackgroundPanels5Layout.createSequentialGroup()
-                .addContainerGap(90, Short.MAX_VALUE)
+                .addContainerGap()
+                .addComponent(jLabel41)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 20, Short.MAX_VALUE)
                 .addGroup(mainBackgroundPanels5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addComponent(jLabel20)
                     .addComponent(jLabel3))
@@ -236,10 +284,10 @@ public class HomePageFragment extends javax.swing.JPanel {
                         .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(mainBackgroundPanels4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(mainBackgroundPanels7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(12, 12, 12)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(mainBackgroundPanels6, javax.swing.GroupLayout.PREFERRED_SIZE, 350, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(mainBackgroundPanels5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(mainBackgroundPanels5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(mainBackgroundPanels6, javax.swing.GroupLayout.DEFAULT_SIZE, 350, Short.MAX_VALUE))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                         .addComponent(reportProblemPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -304,7 +352,12 @@ public class HomePageFragment extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel37;
+    private javax.swing.JLabel jLabel38;
+    private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel40;
+    private javax.swing.JLabel jLabel41;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;

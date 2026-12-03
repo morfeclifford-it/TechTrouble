@@ -21,7 +21,7 @@ public class ViewAllReportBTN extends JButton {
     private Color currentColor = normalColor;
     private Color targetColor = normalColor;
 
-    private int radius = 30;
+    private int radius = 20;
     private float transition = 0f;
 
     private Timer timer;
