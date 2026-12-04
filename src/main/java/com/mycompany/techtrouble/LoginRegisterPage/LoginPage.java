@@ -24,6 +24,8 @@ public class LoginPage extends javax.swing.JFrame {
      */
     public LoginPage() {
          initComponents();
+         
+         this.setTitle("TechTrouble - Login Page");
 }
    
 
@@ -45,7 +47,7 @@ public class LoginPage extends javax.swing.JFrame {
         roundedTextField4 = new com.mycompany.techtrouble.RoundedTextField();
         roundedFieldPanel2 = new com.mycompany.techtrouble.RoundedFieldPanel();
         roundedTextField2 = new com.mycompany.techtrouble.RoundedTextField();
-        jLabel5 = new javax.swing.JLabel();
+        no_account = new javax.swing.JLabel();
         customCheckBox1 = new com.mycompany.techtrouble.CustomCheckBox();
         roundedButtonAdmin1 = new com.mycompany.techtrouble.RoundedButtonAdmin();
         roundedButtonLogin2 = new com.mycompany.techtrouble.RoundedButtonLogin();
@@ -112,10 +114,15 @@ public class LoginPage extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jLabel5.setFont(new java.awt.Font("Gadugi", 0, 12)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(190, 194, 201));
-        jLabel5.setText("<html><u>Dont have an account yet?</u></html>");
-        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        no_account.setFont(new java.awt.Font("Gadugi", 0, 12)); // NOI18N
+        no_account.setForeground(new java.awt.Color(190, 194, 201));
+        no_account.setText("<html><u>Dont have an account yet?</u></html>");
+        no_account.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        no_account.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                no_accountClicked(evt);
+            }
+        });
 
         customCheckBox1.setBackground(new java.awt.Color(190, 194, 201));
         customCheckBox1.setForeground(new java.awt.Color(190, 194, 201));
@@ -142,7 +149,7 @@ public class LoginPage extends javax.swing.JFrame {
                             .addComponent(jLabel2)
                             .addComponent(customCheckBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(roundedCorners1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                .addComponent(jLabel5)
+                                .addComponent(no_account)
                                 .addGroup(roundedCorners1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                     .addComponent(roundedFieldPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(roundedFieldPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -175,7 +182,7 @@ public class LoginPage extends javax.swing.JFrame {
                     .addComponent(roundedButtonAdmin1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(roundedButtonLogin2, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(48, 48, 48)
-                .addComponent(jLabel5)
+                .addComponent(no_account)
                 .addContainerGap(85, Short.MAX_VALUE))
         );
 
@@ -231,6 +238,19 @@ public class LoginPage extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_roundedButtonAdmin1ActionPerformed
 
+    private void no_accountClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_no_accountClicked
+        // TODO add your handling code here:
+        
+        RegisterPage register = new RegisterPage();
+        
+        register.setVisible(true);
+        register.setLocationRelativeTo(null);
+        
+        this.dispose();
+        
+        
+    }//GEN-LAST:event_no_accountClicked
+
     /**
      * @param args the command line arguments
      */
@@ -262,8 +282,8 @@ public class LoginPage extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private com.mycompany.techtrouble.JPanelGradient jPanelGradient1;
+    private javax.swing.JLabel no_account;
     private com.mycompany.techtrouble.RoundedButtonAdmin roundedButtonAdmin1;
     private com.mycompany.techtrouble.RoundedButtonLogin roundedButtonLogin2;
     private com.mycompany.techtrouble.RoundedCorners roundedCorners1;

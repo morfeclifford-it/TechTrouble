@@ -22,12 +22,44 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
             java.util.logging.Logger.getLogger(MainScreenTechTrouble.class.getName());
 
     private CardLayout cardLayout;
+    private String email;
+    private String name;
+    private int reportCounter, pendingCounter, progressCounter, resolveCounter;
+    
 
-    public MainScreenTechTrouble() {
-        initComponents();
-        initializeNavigation();
-    }
+public MainScreenTechTrouble(String email, String name, int reportCounter,
+        int pendingCounter, int progressCounter, int resolveCounter) {
 
+    initComponents();
+
+    this.email = email;
+    this.name = name;
+    this.reportCounter = reportCounter;
+    this.pendingCounter = pendingCounter;
+    this.progressCounter = progressCounter;
+    this.resolveCounter = resolveCounter;
+
+    label_emailDisplay.setText(email);
+
+    initializeNavigation();
+}
+
+public MainScreenTechTrouble() {
+    initComponents();
+
+    this.email = "";
+    this.name = "";
+
+    this.reportCounter = 0;
+    this.pendingCounter = 0;
+    this.progressCounter = 0;
+    this.resolveCounter = 0;
+
+    label_emailDisplay.setText("");
+
+    initializeNavigation();
+}
+    
     // ==========================================
     // SCALE ICONS
     // ==========================================
@@ -43,7 +75,14 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
         panel2.setLayout(cardLayout);
 
         // Register fragments
-        panel2.add(new HomePageFragment(), "HOME");
+        panel2.add(new HomePageFragment(
+    email,
+    name,
+    reportCounter,
+    pendingCounter,
+    progressCounter,
+    resolveCounter
+), "HOME");
         panel2.add(new LaboratoriesPageFragment(), "LABORATORIES");
         panel2.add(new ReportProblemFragment(), "REPORT");
 
@@ -122,7 +161,7 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
 
         sideNavigationPanel2 = new com.mycompany.techtrouble.SideNavigationPanel();
         bottomRoundedPanel1 = new com.mycompany.techtrouble.BottomRoundedPanel();
-        jLabel13 = new javax.swing.JLabel();
+        label_emailDisplay = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         sideNavigationOptions1 = new com.mycompany.techtrouble.SideNavigationOptions();
@@ -141,10 +180,10 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jLabel13.setBackground(new java.awt.Color(224, 236, 255));
-        jLabel13.setFont(new java.awt.Font("Yu Gothic UI", 0, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel13.setText("user@dasmarinas.sti.edu.ph");
+        label_emailDisplay.setBackground(new java.awt.Color(224, 236, 255));
+        label_emailDisplay.setFont(new java.awt.Font("Yu Gothic UI", 0, 14)); // NOI18N
+        label_emailDisplay.setForeground(new java.awt.Color(224, 236, 255));
+        label_emailDisplay.setText("user@dasmarinas.sti.edu.ph");
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Profile.png"))); // NOI18N
 
@@ -160,7 +199,7 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
                         .addGap(61, 61, 61)
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel13))
+                        .addComponent(label_emailDisplay))
                     .addGroup(bottomRoundedPanel1Layout.createSequentialGroup()
                         .addGap(93, 93, 93)
                         .addComponent(jLabel7)))
@@ -177,7 +216,7 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(14, 14, 14))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, bottomRoundedPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel13)
+                        .addComponent(label_emailDisplay)
                         .addGap(31, 31, 31))))
         );
 
@@ -388,9 +427,6 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.mycompany.techtrouble.BottomRoundedPanel bottomRoundedPanel1;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel11;
-    private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
@@ -400,7 +436,7 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private com.mycompany.techtrouble.LogOutPanel logOutPanel2;
+    private javax.swing.JLabel label_emailDisplay;
     private com.mycompany.techtrouble.LogOutPanel logOutPanel3;
     private java.awt.Panel panel2;
     private com.mycompany.techtrouble.SideNavigationOptions sideNavigationOptions1;

@@ -80,7 +80,7 @@
                                   <Component id="jLabel2" alignment="0" min="-2" max="-2" attributes="0"/>
                                   <Component id="customCheckBox1" alignment="0" min="-2" max="-2" attributes="0"/>
                                   <Group type="103" alignment="0" groupAlignment="1" attributes="0">
-                                      <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
+                                      <Component id="no_account" min="-2" max="-2" attributes="0"/>
                                       <Group type="103" groupAlignment="1" attributes="0">
                                           <Component id="roundedFieldPanel1" min="-2" max="-2" attributes="0"/>
                                           <Component id="roundedFieldPanel2" min="-2" max="-2" attributes="0"/>
@@ -123,7 +123,7 @@
                           <Component id="roundedButtonLogin2" alignment="3" min="-2" pref="56" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="48" max="-2" attributes="0"/>
-                      <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
+                      <Component id="no_account" min="-2" max="-2" attributes="0"/>
                       <EmptySpace pref="85" max="32767" attributes="0"/>
                   </Group>
               </Group>
@@ -252,7 +252,7 @@
                 </Component>
               </SubComponents>
             </Container>
-            <Component class="javax.swing.JLabel" name="jLabel5">
+            <Component class="javax.swing.JLabel" name="no_account">
               <Properties>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
                   <Font name="Gadugi" size="12" style="0"/>
@@ -260,10 +260,13 @@
                 <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                   <Color blue="c9" green="c2" red="be" type="rgb"/>
                 </Property>
-                <Property name="text" type="java.lang.String" editor="org.netbeans.modules.form.RADConnectionPropertyEditor" postCode="jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);">
+                <Property name="text" type="java.lang.String" editor="org.netbeans.modules.form.RADConnectionPropertyEditor" postCode="no_account.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);">
                   <Connection code="&quot;&lt;html&gt;&lt;u&gt;Dont have an account yet?&lt;/u&gt;&lt;/html&gt;&quot;" type="code"/>
                 </Property>
               </Properties>
+              <Events>
+                <EventHandler event="mousePressed" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="no_accountClicked"/>
+              </Events>
             </Component>
             <Component class="com.mycompany.techtrouble.CustomCheckBox" name="customCheckBox1">
               <Properties>
