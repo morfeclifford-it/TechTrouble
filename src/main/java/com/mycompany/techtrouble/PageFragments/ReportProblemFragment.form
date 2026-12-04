@@ -108,17 +108,17 @@
                                       </Group>
                                       <Group type="102" attributes="0">
                                           <Group type="103" groupAlignment="0" attributes="0">
-                                              <Component id="reportTextField5" min="-2" pref="186" max="-2" attributes="0"/>
+                                              <Component id="txtfield_location" min="-2" pref="186" max="-2" attributes="0"/>
                                               <Component id="jLabel7" min="-2" max="-2" attributes="0"/>
-                                              <Component id="reportTextField2" alignment="0" min="-2" pref="186" max="-2" attributes="0"/>
+                                              <Component id="txtfield_studName" alignment="0" min="-2" pref="186" max="-2" attributes="0"/>
                                               <Component id="jLabel5" alignment="0" min="-2" max="-2" attributes="0"/>
                                               <Component id="jLabel6" alignment="0" min="-2" max="-2" attributes="0"/>
                                           </Group>
                                           <EmptySpace pref="23" max="32767" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Component id="jLabel4" min="-2" max="-2" attributes="0"/>
-                                              <Component id="reportTextField3" min="-2" pref="186" max="-2" attributes="0"/>
-                                              <Component id="reportTextField1" alignment="0" min="-2" pref="186" max="-2" attributes="0"/>
+                                              <Component id="txtfield_compNum" min="-2" pref="186" max="-2" attributes="0"/>
+                                              <Component id="txtfield_dateReported" alignment="0" min="-2" pref="186" max="-2" attributes="0"/>
                                               <Component id="jLabel3" min="-2" max="-2" attributes="0"/>
                                           </Group>
                                       </Group>
@@ -140,8 +140,8 @@
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="reportTextField1" alignment="3" min="-2" pref="42" max="-2" attributes="0"/>
-                              <Component id="reportTextField2" alignment="3" min="-2" pref="42" max="-2" attributes="0"/>
+                              <Component id="txtfield_dateReported" alignment="3" min="-2" pref="42" max="-2" attributes="0"/>
+                              <Component id="txtfield_studName" alignment="3" min="-2" pref="42" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="43" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
@@ -150,8 +150,8 @@
                           </Group>
                           <EmptySpace max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="3" attributes="0">
-                              <Component id="reportTextField3" alignment="3" min="-2" pref="42" max="-2" attributes="0"/>
-                              <Component id="reportTextField5" alignment="3" min="-2" pref="42" max="-2" attributes="0"/>
+                              <Component id="txtfield_compNum" alignment="3" min="-2" pref="42" max="-2" attributes="0"/>
+                              <Component id="txtfield_location" alignment="3" min="-2" pref="42" max="-2" attributes="0"/>
                           </Group>
                           <EmptySpace min="-2" pref="33" max="-2" attributes="0"/>
                           <Component id="jLabel6" min="-2" max="-2" attributes="0"/>
@@ -167,24 +167,24 @@
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Component class="com.mycompany.techtrouble.ReportTextField" name="reportTextField1">
+                <Component class="com.mycompany.techtrouble.ReportTextField" name="txtfield_dateReported">
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="reportTextField1ActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtfield_dateReportedActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="com.mycompany.techtrouble.ReportTextField" name="reportTextField2">
+                <Component class="com.mycompany.techtrouble.ReportTextField" name="txtfield_studName">
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="reportTextField2ActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtfield_studNameActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="com.mycompany.techtrouble.ReportTextField" name="reportTextField3">
+                <Component class="com.mycompany.techtrouble.ReportTextField" name="txtfield_compNum">
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="reportTextField3ActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtfield_compNumActionPerformed"/>
                   </Events>
                 </Component>
-                <Component class="com.mycompany.techtrouble.ReportTextField" name="reportTextField5">
+                <Component class="com.mycompany.techtrouble.ReportTextField" name="txtfield_location">
                   <Events>
-                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="reportTextField5ActionPerformed"/>
+                    <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtfield_locationActionPerformed"/>
                   </Events>
                 </Component>
                 <Component class="javax.swing.JLabel" name="jLabel3">
@@ -276,7 +276,7 @@
 
                       <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
                       <SubComponents>
-                        <Component class="com.mycompany.techtrouble.ReportTextArea" name="reportTextArea1">
+                        <Component class="com.mycompany.techtrouble.ReportTextArea" name="txtfield_desc">
                           <Properties>
                             <Property name="columns" type="int" value="20"/>
                             <Property name="rows" type="int" value="5"/>

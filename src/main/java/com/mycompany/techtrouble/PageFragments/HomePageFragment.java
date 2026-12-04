@@ -5,6 +5,7 @@
 package com.mycompany.techtrouble.PageFragments;
 
 import DatabaseHandler.DatabaseMethods;
+import com.mycompany.techtrouble.MainScreenTechTrouble;
 
 /**
  *
@@ -68,7 +69,7 @@ public class HomePageFragment extends javax.swing.JPanel {
         jLabel3 = new javax.swing.JLabel();
         label_resolveCounter = new javax.swing.JLabel();
         reportProblemPanel1 = new com.mycompany.techtrouble.ReportProblemPanel();
-        reportProblemButton1 = new com.mycompany.techtrouble.ReportProblemButton();
+        btn_addReport = new com.mycompany.techtrouble.ReportProblemButton();
         jLabel5 = new javax.swing.JLabel();
         jLabel29 = new javax.swing.JLabel();
         jLabel30 = new javax.swing.JLabel();
@@ -237,22 +238,28 @@ public class HomePageFragment extends javax.swing.JPanel {
                 .addGap(25, 25, 25))
         );
 
+        btn_addReport.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_addReportMouseClicked(evt);
+            }
+        });
+
         jLabel5.setFont(new java.awt.Font("Segoe UI Semibold", 0, 18)); // NOI18N
         jLabel5.setForeground(new java.awt.Color(196, 210, 235));
         jLabel5.setText("Add Report");
 
-        javax.swing.GroupLayout reportProblemButton1Layout = new javax.swing.GroupLayout(reportProblemButton1);
-        reportProblemButton1.setLayout(reportProblemButton1Layout);
-        reportProblemButton1Layout.setHorizontalGroup(
-            reportProblemButton1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, reportProblemButton1Layout.createSequentialGroup()
+        javax.swing.GroupLayout btn_addReportLayout = new javax.swing.GroupLayout(btn_addReport);
+        btn_addReport.setLayout(btn_addReportLayout);
+        btn_addReportLayout.setHorizontalGroup(
+            btn_addReportLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, btn_addReportLayout.createSequentialGroup()
                 .addContainerGap(283, Short.MAX_VALUE)
                 .addComponent(jLabel5)
                 .addGap(280, 280, 280))
         );
-        reportProblemButton1Layout.setVerticalGroup(
-            reportProblemButton1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(reportProblemButton1Layout.createSequentialGroup()
+        btn_addReportLayout.setVerticalGroup(
+            btn_addReportLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(btn_addReportLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -272,7 +279,7 @@ public class HomePageFragment extends javax.swing.JPanel {
                 .addGroup(reportProblemPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(reportProblemPanel1Layout.createSequentialGroup()
                         .addGap(14, 14, 14)
-                        .addComponent(reportProblemButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btn_addReport, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(reportProblemPanel1Layout.createSequentialGroup()
                         .addGap(23, 23, 23)
                         .addGroup(reportProblemPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -288,7 +295,7 @@ public class HomePageFragment extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel30)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 17, Short.MAX_VALUE)
-                .addComponent(reportProblemButton1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_addReport, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(19, 19, 19))
         );
 
@@ -357,8 +364,22 @@ public class HomePageFragment extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btn_addReportMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_addReportMouseClicked
+        // TODO add your handling code here:
+ java.awt.Container parent = getParent();
+
+    while (parent != null && !(parent instanceof MainScreenTechTrouble)) {
+        parent = parent.getParent();
+    }
+
+    if (parent instanceof MainScreenTechTrouble) {
+        ((MainScreenTechTrouble) parent).showReportPage();
+    }
+    }//GEN-LAST:event_btn_addReportMouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private com.mycompany.techtrouble.ReportProblemButton btn_addReport;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
@@ -384,7 +405,6 @@ public class HomePageFragment extends javax.swing.JPanel {
     private com.mycompany.techtrouble.MainBackgroundPanels mainBackgroundPanels5;
     private com.mycompany.techtrouble.MainBackgroundPanels mainBackgroundPanels6;
     private com.mycompany.techtrouble.MainBackgroundPanels mainBackgroundPanels7;
-    private com.mycompany.techtrouble.ReportProblemButton reportProblemButton1;
     private com.mycompany.techtrouble.ReportProblemPanel reportProblemPanel1;
     // End of variables declaration//GEN-END:variables
 }

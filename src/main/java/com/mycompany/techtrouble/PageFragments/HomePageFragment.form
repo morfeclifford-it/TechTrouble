@@ -414,7 +414,7 @@
                           <Group type="103" groupAlignment="0" attributes="0">
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="14" max="-2" attributes="0"/>
-                                  <Component id="reportProblemButton1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="btn_addReport" min="-2" max="-2" attributes="0"/>
                               </Group>
                               <Group type="102" alignment="0" attributes="0">
                                   <EmptySpace min="-2" pref="23" max="-2" attributes="0"/>
@@ -436,14 +436,17 @@
                           <EmptySpace max="-2" attributes="0"/>
                           <Component id="jLabel30" min="-2" max="-2" attributes="0"/>
                           <EmptySpace pref="17" max="32767" attributes="0"/>
-                          <Component id="reportProblemButton1" min="-2" max="-2" attributes="0"/>
+                          <Component id="btn_addReport" min="-2" max="-2" attributes="0"/>
                           <EmptySpace min="-2" pref="19" max="-2" attributes="0"/>
                       </Group>
                   </Group>
                 </DimensionLayout>
               </Layout>
               <SubComponents>
-                <Container class="com.mycompany.techtrouble.ReportProblemButton" name="reportProblemButton1">
+                <Container class="com.mycompany.techtrouble.ReportProblemButton" name="btn_addReport">
+                  <Events>
+                    <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="btn_addReportMouseClicked"/>
+                  </Events>
 
                   <Layout>
                     <DimensionLayout dim="0">

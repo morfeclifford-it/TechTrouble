@@ -101,7 +101,10 @@ public MainScreenTechTrouble() {
     // ==========================================
     // NAVIGATION CLICK LISTENERS
     // ==========================================
-
+public void showReportPage() {
+    showPage("REPORT");
+    setActivePanel(sideNavigationOptions4);
+}
     private void addNavigationClick(
             SideNavigationOptions panel,
             javax.swing.JLabel label,
