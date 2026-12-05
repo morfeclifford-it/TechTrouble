@@ -42,7 +42,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
         this("");
     }
     
-
+//SHET NAWALA GAWA KO
 
     // ==========================================
     // SCALE ICONS
