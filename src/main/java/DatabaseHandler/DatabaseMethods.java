@@ -142,4 +142,68 @@ private static boolean incrementCount(String email, String column) {
         return false;
         }
     }
+
+public static boolean submitReport(
+        String email,
+        String studentName,
+        String dateReported,
+        String location,
+        String computerNumber,
+        String problemDescription) {
+
+    String insertSQL = "INSERT INTO reports "
+            + "(email, student_name, date_reported, location, computer_number, problem_description) "
+            + "VALUES (?, ?, ?, ?, ?, ?)";
+
+    String updateSQL = "UPDATE users SET "
+            + "my_reports = my_reports + 1, "
+            + "pending = pending + 1 "
+            + "WHERE email = ?";
+
+    try (Connection conn = DatabaseConnector.getConnection()) {
+
+        conn.setAutoCommit(false);
+
+        try (
+            PreparedStatement insertStmt = conn.prepareStatement(insertSQL);
+            PreparedStatement updateStmt = conn.prepareStatement(updateSQL)
+        ) {
+
+            // Insert report
+            insertStmt.setString(1, email);
+            insertStmt.setString(2, studentName);
+            insertStmt.setString(3, dateReported);
+            insertStmt.setString(4, location);
+            insertStmt.setString(5, computerNumber);
+            insertStmt.setString(6, problemDescription);
+
+            insertStmt.executeUpdate();
+
+            // Increment user counters
+            updateStmt.setString(1, email);
+
+            int updated = updateStmt.executeUpdate();
+
+            if (updated == 0) {
+                throw new SQLException("User account not found.");
+            }
+
+            conn.commit();
+            return true;
+
+        } catch (SQLException e) {
+
+            conn.rollback();
+            e.printStackTrace();
+            return false;
+
+        } finally {
+            conn.setAutoCommit(true);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+        return false;
+    }
+}
 }

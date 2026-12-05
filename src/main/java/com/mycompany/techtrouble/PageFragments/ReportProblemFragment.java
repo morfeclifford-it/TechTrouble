@@ -4,17 +4,31 @@
  */
 package com.mycompany.techtrouble.PageFragments;
 
+import DatabaseHandler.DatabaseMethods;
+import com.mycompany.techtrouble.MainScreenTechTrouble;
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author Morfe
  */
 public class ReportProblemFragment extends javax.swing.JPanel {
 
-    /**
-     * Creates new form ReportProblemPanel
-     */
-    public ReportProblemFragment() {
+    private String email;
+    private String studName;
+    private String probDesc;
+    private String location;
+    private String dateReported;
+    
+    
+    public ReportProblemFragment(String email) {
         initComponents();
+        this.email = email;
+                
+        studName = DatabaseMethods.getUsername(email);
+        
+        txtfield_studName.setText(studName);
+ 
     }
     
     /**
@@ -29,17 +43,15 @@ public class ReportProblemFragment extends javax.swing.JPanel {
         jScrollPane2 = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
         computerPagePanel2 = new com.mycompany.techtrouble.ComputerPagePanel();
-        txtfield_dateReported = new com.mycompany.techtrouble.ReportTextField();
+        txtfield_date = new com.mycompany.techtrouble.ReportTextField();
         txtfield_studName = new com.mycompany.techtrouble.ReportTextField();
-        txtfield_compNum = new com.mycompany.techtrouble.ReportTextField();
-        txtfield_location = new com.mycompany.techtrouble.ReportTextField();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         checkboxDark1 = new com.mycompany.techtrouble.CheckboxDark();
-        sendReportBTN1 = new com.mycompany.techtrouble.SendReportBTN();
+        btn_send = new com.mycompany.techtrouble.SendReportBTN();
         reportPanel1 = new com.mycompany.techtrouble.ReportPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtfield_desc = new com.mycompany.techtrouble.ReportTextArea();
@@ -71,13 +83,9 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jPanel2.setBackground(new java.awt.Color(224, 236, 255));
 
-        txtfield_dateReported.addActionListener(this::txtfield_dateReportedActionPerformed);
+        txtfield_date.addActionListener(this::txtfield_dateActionPerformed);
 
         txtfield_studName.addActionListener(this::txtfield_studNameActionPerformed);
-
-        txtfield_compNum.addActionListener(this::txtfield_compNumActionPerformed);
-
-        txtfield_location.addActionListener(this::txtfield_locationActionPerformed);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI Semibold", 1, 16)); // NOI18N
         jLabel3.setText("Date Reported");
@@ -98,8 +106,9 @@ public class ReportProblemFragment extends javax.swing.JPanel {
         checkboxDark1.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
         checkboxDark1.addActionListener(this::checkboxDark1ActionPerformed);
 
-        sendReportBTN1.setText("Send Report");
-        sendReportBTN1.setFont(new java.awt.Font("Segoe UI Semibold", 0, 16)); // NOI18N
+        btn_send.setText("Send Report");
+        btn_send.setFont(new java.awt.Font("Segoe UI Semibold", 0, 16)); // NOI18N
+        btn_send.addActionListener(this::btn_sendActionPerformed);
 
         txtfield_desc.setColumns(20);
         txtfield_desc.setRows(5);
@@ -131,7 +140,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
                 .addGroup(computerPagePanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                     .addGroup(computerPagePanel2Layout.createSequentialGroup()
                         .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(sendReportBTN1, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btn_send, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, computerPagePanel2Layout.createSequentialGroup()
                         .addGap(39, 39, 39)
                         .addGroup(computerPagePanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -140,7 +149,6 @@ public class ReportProblemFragment extends javax.swing.JPanel {
                                 .addGap(0, 0, Short.MAX_VALUE))
                             .addGroup(computerPagePanel2Layout.createSequentialGroup()
                                 .addGroup(computerPagePanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(txtfield_location, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel7)
                                     .addComponent(txtfield_studName, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel5)
@@ -148,8 +156,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 23, Short.MAX_VALUE)
                                 .addGroup(computerPagePanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(jLabel4)
-                                    .addComponent(txtfield_compNum, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                    .addComponent(txtfield_dateReported, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtfield_date, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(jLabel3)))
                             .addComponent(reportPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addGap(39, 39, 39))
@@ -163,24 +170,20 @@ public class ReportProblemFragment extends javax.swing.JPanel {
                     .addComponent(jLabel5))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(computerPagePanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtfield_dateReported, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtfield_date, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtfield_studName, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(43, 43, 43)
                 .addGroup(computerPagePanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
                     .addComponent(jLabel7))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(computerPagePanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtfield_compNum, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtfield_location, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(33, 33, 33)
+                .addGap(81, 81, 81)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(reportPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(checkboxDark1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 89, Short.MAX_VALUE)
-                .addComponent(sendReportBTN1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(btn_send, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(45, 45, 45))
         );
 
@@ -438,24 +441,72 @@ public class ReportProblemFragment extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_checkboxDark1ActionPerformed
 
-    private void txtfield_locationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtfield_locationActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtfield_locationActionPerformed
-
-    private void txtfield_compNumActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtfield_compNumActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtfield_compNumActionPerformed
-
     private void txtfield_studNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtfield_studNameActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtfield_studNameActionPerformed
 
-    private void txtfield_dateReportedActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtfield_dateReportedActionPerformed
+    private void txtfield_dateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtfield_dateActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtfield_dateReportedActionPerformed
+    }//GEN-LAST:event_txtfield_dateActionPerformed
+
+    private void btn_sendActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_sendActionPerformed
+        // TODO add your handling code here:
+
+    probDesc = txtfield_desc.getText().trim();
+    dateReported = txtfield_date.getText().trim();
+
+    if (probDesc.isEmpty() || dateReported.isEmpty()) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Please fill all fields",
+            "Error",
+            JOptionPane.ERROR_MESSAGE
+        );
+
+        return;
+    }
+
+    boolean success = DatabaseMethods.submitReport(
+        email,
+        studName,
+        dateReported,
+        null,
+        null,
+        probDesc
+    );
+
+    if (success) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Report submitted successfully!"
+        );
+
+        java.awt.Container parent = getParent();
+
+        while (parent != null && !(parent instanceof MainScreenTechTrouble)) {
+            parent = parent.getParent();
+        }
+
+        if (parent instanceof MainScreenTechTrouble) {
+            ((MainScreenTechTrouble) parent).showPage("HOME");
+        }
+
+    } else {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Failed to submit report. Please check your inputs.",
+            "Database Error",
+            JOptionPane.ERROR_MESSAGE
+        );
+    }
+    }//GEN-LAST:event_btn_sendActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private com.mycompany.techtrouble.SendReportBTN btn_send;
     private com.mycompany.techtrouble.CheckboxDark checkboxDark1;
     private com.mycompany.techtrouble.ComputerInformationPanel computerInformationPanel3;
     private com.mycompany.techtrouble.ComputerPagePanel computerPagePanel2;
@@ -492,11 +543,9 @@ public class ReportProblemFragment extends javax.swing.JPanel {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private com.mycompany.techtrouble.ReportPanel reportPanel1;
-    private com.mycompany.techtrouble.SendReportBTN sendReportBTN1;
-    private com.mycompany.techtrouble.ReportTextField txtfield_compNum;
-    private com.mycompany.techtrouble.ReportTextField txtfield_dateReported;
+    private com.mycompany.techtrouble.ReportTextField txtfield_date;
     private com.mycompany.techtrouble.ReportTextArea txtfield_desc;
-    private com.mycompany.techtrouble.ReportTextField txtfield_location;
     private com.mycompany.techtrouble.ReportTextField txtfield_studName;
     // End of variables declaration//GEN-END:variables
 }
+

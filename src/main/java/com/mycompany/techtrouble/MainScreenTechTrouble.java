@@ -21,6 +21,7 @@ public class MainScreenTechTrouble extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger =
             java.util.logging.Logger.getLogger(MainScreenTechTrouble.class.getName());
 
+    private HomePageFragment homePage;
     private CardLayout cardLayout;
     private String email;
     private String name;
@@ -75,16 +76,20 @@ public MainScreenTechTrouble() {
         panel2.setLayout(cardLayout);
 
         // Register fragments
-        panel2.add(new HomePageFragment(
-    email,
-    name,
-    reportCounter,
-    pendingCounter,
-    progressCounter,
-    resolveCounter
-), "HOME");
+        homePage = new HomePageFragment(
+            email,
+            name,
+            reportCounter,
+            pendingCounter,
+            progressCounter,
+            resolveCounter
+        );
+
+        panel2.add(homePage, "HOME");
         panel2.add(new LaboratoriesPageFragment(), "LABORATORIES");
-        panel2.add(new ReportProblemFragment(), "REPORT");
+        panel2.add(new ReportProblemFragment(email), "REPORT");
+        panel2.add(new LaboratoriesPageFragment(), "LABORATORIES");
+        panel2.add(new ReportProblemFragment(email), "REPORT");
 
         // Register navigation listeners
         addNavigationClick(sideNavigationOptions1, jLabel1, "HOME");
@@ -104,6 +109,11 @@ public MainScreenTechTrouble() {
 public void showReportPage() {
     showPage("REPORT");
     setActivePanel(sideNavigationOptions4);
+}
+
+public void showHomePage() {
+    showPage("HOME");
+    setActivePanel(sideNavigationOptions1);
 }
     private void addNavigationClick(
             SideNavigationOptions panel,
@@ -145,13 +155,17 @@ public void showReportPage() {
     // DISPLAY SELECTED FRAGMENT
     // ==========================================
 
-    private void showPage(String pageName) {
+public void showPage(String pageName) {
 
-        cardLayout.show(panel2, pageName);
-
-        panel2.revalidate();
-        panel2.repaint();
+    if (pageName.equals("HOME") && homePage != null) {
+        homePage.refreshDashboard();
     }
+
+    cardLayout.show(panel2, pageName);
+
+    panel2.revalidate();
+    panel2.repaint();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.

@@ -20,6 +20,25 @@ public class HomePageFragment extends javax.swing.JPanel {
     private String name;
     int reportCounter, pendingCounter, progressCounter, resolveCounter;
     
+    public void refreshDashboard() {
+
+    label_reportCounter.setText(
+        String.valueOf(DatabaseMethods.getReports(email))
+    );
+
+    label_pendingCounter.setText(
+        String.valueOf(DatabaseMethods.getPending(email))
+    );
+
+    label_progressCounter.setText(
+        String.valueOf(DatabaseMethods.getProgress(email))
+    );
+
+    label_resolveCounter.setText(
+        String.valueOf(DatabaseMethods.getResolved(email))
+    );
+}
+    
     public HomePageFragment() {
         initComponents();
     }
@@ -28,13 +47,10 @@ public class HomePageFragment extends javax.swing.JPanel {
         this();
         
         this.name = name;
+        this.email = email;
         label_displayUser.setText("Hello, " + name);
-        
-    label_reportCounter.setText(String.valueOf(reportCounter));
-    label_pendingCounter.setText(String.valueOf(pendingCounter));
-    label_progressCounter.setText(String.valueOf(progressCounter));
-    label_resolveCounter.setText(String.valueOf(resolveCounter));
-    
+        refreshDashboard();
+
     }
 
     /**

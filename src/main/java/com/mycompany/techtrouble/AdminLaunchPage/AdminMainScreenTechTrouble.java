@@ -24,6 +24,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
 
     private CardLayout cardLayout;
 
+    private String email;
     public AdminMainScreenTechTrouble() {
         initComponents();
         initializeNavigation();
@@ -46,7 +47,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
         // Register fragments
         panel2.add(new AdminHomeFragment(), "HOME");
         panel2.add(new LaboratoriesPageFragment(), "LABORATORIES");
-        panel2.add(new ReportProblemFragment(), "REPORT");
+        panel2.add(new ReportProblemFragment(email), "REPORT");
 
         // Register navigation listeners
         addNavigationClick(sideNavigationOptions1, jLabel1, "HOME");
