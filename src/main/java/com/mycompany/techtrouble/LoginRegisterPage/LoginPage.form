@@ -85,7 +85,7 @@
                                           <Component id="roundedFieldPanel1" min="-2" max="-2" attributes="0"/>
                                           <Component id="roundedFieldPanel2" min="-2" max="-2" attributes="0"/>
                                           <Group type="102" alignment="0" attributes="0">
-                                              <Component id="roundedButtonAdmin1" min="-2" pref="140" max="-2" attributes="0"/>
+                                              <Component id="btn_admin" min="-2" pref="140" max="-2" attributes="0"/>
                                               <EmptySpace min="-2" pref="40" max="-2" attributes="0"/>
                                               <Component id="btn_Login" min="-2" pref="140" max="-2" attributes="0"/>
                                           </Group>
@@ -119,7 +119,7 @@
                       <Component id="customCheckBox1" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="3" attributes="0">
-                          <Component id="roundedButtonAdmin1" alignment="3" min="-2" pref="56" max="-2" attributes="0"/>
+                          <Component id="btn_admin" alignment="3" min="-2" pref="56" max="-2" attributes="0"/>
                           <Component id="btn_Login" alignment="3" min="-2" pref="56" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace min="-2" pref="48" max="-2" attributes="0"/>
@@ -282,7 +282,7 @@
                 <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="customCheckBox1ActionPerformed"/>
               </Events>
             </Component>
-            <Component class="com.mycompany.techtrouble.RoundedButtonAdmin" name="roundedButtonAdmin1">
+            <Component class="com.mycompany.techtrouble.RoundedButtonAdmin" name="btn_admin">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Admin"/>
                 <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
@@ -290,7 +290,7 @@
                 </Property>
               </Properties>
               <Events>
-                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="roundedButtonAdmin1ActionPerformed"/>
+                <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btn_adminActionPerformed"/>
               </Events>
             </Component>
             <Component class="com.mycompany.techtrouble.RoundedButtonLogin" name="btn_Login">

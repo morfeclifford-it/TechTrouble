@@ -5,107 +5,218 @@ import java.sql.SQLException;
 import java.sql.ResultSet;
 
 public class DatabaseMethods {
- public static boolean registerUser(
-        String username,
-        String email,
-        String password
-    ) {
+    public static boolean registerUser(
+           String username,
+           String email,
+           String password
+       ) {
 
-        String sql = "INSERT INTO users "
-                + "(username, email, password, my_reports, in_progress, pending, resolved) "
-                + "VALUES (?, ?, ?, 0, 0, 0, 0)";
+           String sql = "INSERT INTO users "
+                   + "(username, email, password, my_reports, in_progress, pending, resolved) "
+                   + "VALUES (?, ?, ?, 0, 0, 0, 0)";
 
-        try (Connection conn = DatabaseConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+           try (Connection conn = DatabaseConnector.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, username);
-            stmt.setString(2, email);
-            stmt.setString(3, password);
+               stmt.setString(1, username);
+               stmt.setString(2, email);
+               stmt.setString(3, password);
 
-            stmt.executeUpdate();
+               stmt.executeUpdate();
 
-            return true;
+               return true;
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-            return false;
-        }
+           } catch (SQLException e) {
+               e.printStackTrace();
+               return false;
+           }
+       }
+
+       public static boolean loginUser(
+           String email,
+           String password
+       ) {
+
+           String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
+
+           try (Connection conn = DatabaseConnector.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+               stmt.setString(1, email);
+               stmt.setString(2, password);
+
+               ResultSet rs = stmt.executeQuery();
+
+               return rs.next();
+
+           } catch (SQLException e) {
+               e.printStackTrace();
+               return false;
+           }
+       }
+
+       public static String getUsername(String email) {
+
+           String sql = "SELECT username FROM users WHERE email = ?";
+
+           try (Connection conn = DatabaseConnector.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+               stmt.setString(1, email);
+
+               ResultSet rs = stmt.executeQuery();
+
+               if (rs.next()) {
+                   return rs.getString("username");
+               }
+
+           } catch (SQLException e) {
+               e.printStackTrace();
+           }
+
+           return null;
+       }
+
+       public static int getReports(String email) {
+           return getUserCount(email, "my_reports");
+       }
+
+       public static int getProgress(String email) {
+           return getUserCount(email, "in_progress");
+       }
+
+       public static int getPending(String email) {
+           return getUserCount(email, "pending");
+       }
+
+       public static int getResolved(String email) {
+           return getUserCount(email, "resolved");
+       }
+
+       private static int getUserCount(String email, String column) {
+
+           String sql = "SELECT " + column + " FROM users WHERE email = ?";
+
+           try (Connection conn = DatabaseConnector.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+               stmt.setString(1, email);
+
+               ResultSet rs = stmt.executeQuery();
+
+               if (rs.next()) {
+                   return rs.getInt(column);
+               }
+
+           } catch (SQLException e) {
+               e.printStackTrace();
+           }
+
+           return 0;
+       }
+
+    public static boolean incrementReports(String email) {
+        return incrementCount(email, "my_reports");
     }
 
-    public static boolean loginUser(
-        String email,
-        String password
-    ) {
+    public static boolean incrementPending(String email) {
+        return incrementCount(email, "pending");
+    }
 
-        String sql = "SELECT * FROM users WHERE email = ? AND password = ?";
+    public static boolean incrementResolved(String email) {
+        return incrementCount(email, "resolved");
+    }
+
+    private static boolean incrementCount(String email, String column) {
+
+        String sql = "UPDATE users SET " + column + " = " + column + " + 1 WHERE email = ?";
 
         try (Connection conn = DatabaseConnector.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
 
             stmt.setString(1, email);
-            stmt.setString(2, password);
-
-            ResultSet rs = stmt.executeQuery();
-
-            return rs.next();
+            return stmt.executeUpdate() > 0;
 
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
+            }
         }
-    }
 
-    public static String getUsername(String email) {
+    public static boolean submitReport(
+            String email,
+            String studentName,
+            String dateReported,
+            String location,
+            String computerNumber,
+            String problemDescription) {
 
-        String sql = "SELECT username FROM users WHERE email = ?";
+        String insertSQL = "INSERT INTO reports "
+                + "(email, student_name, date_reported, location, computer_number, problem_description) "
+                + "VALUES (?, ?, ?, ?, ?, ?)";
 
-        try (Connection conn = DatabaseConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
+        String updateSQL = "UPDATE users SET "
+                + "my_reports = my_reports + 1, "
+                + "pending = pending + 1 "
+                + "WHERE email = ?";
 
-            stmt.setString(1, email);
+        try (Connection conn = DatabaseConnector.getConnection()) {
 
-            ResultSet rs = stmt.executeQuery();
+            conn.setAutoCommit(false);
 
-            if (rs.next()) {
-                return rs.getString("username");
+            try (
+                PreparedStatement insertStmt = conn.prepareStatement(insertSQL);
+                PreparedStatement updateStmt = conn.prepareStatement(updateSQL)
+            ) {
+
+                // Insert report
+                insertStmt.setString(1, email);
+                insertStmt.setString(2, studentName);
+                insertStmt.setString(3, dateReported);
+                insertStmt.setString(4, location);
+                insertStmt.setString(5, computerNumber);
+                insertStmt.setString(6, problemDescription);
+
+                insertStmt.executeUpdate();
+
+                // Increment user counters
+                updateStmt.setString(1, email);
+
+                int updated = updateStmt.executeUpdate();
+
+                if (updated == 0) {
+                    throw new SQLException("User account not found.");
+                }
+
+                conn.commit();
+                return true;
+
+            } catch (SQLException e) {
+
+                conn.rollback();
+                e.printStackTrace();
+                return false;
+
+            } finally {
+                conn.setAutoCommit(true);
             }
 
         } catch (SQLException e) {
             e.printStackTrace();
+            return false;
         }
-
-        return null;
     }
 
-    public static int getReports(String email) {
-        return getUserCount(email, "my_reports");
-    }
+    private static int getTotalCount(String column) {
 
-    public static int getProgress(String email) {
-        return getUserCount(email, "in_progress");
-    }
-
-    public static int getPending(String email) {
-        return getUserCount(email, "pending");
-    }
-
-    public static int getResolved(String email) {
-        return getUserCount(email, "resolved");
-    }
-
-    private static int getUserCount(String email, String column) {
-
-        String sql = "SELECT " + column + " FROM users WHERE email = ?";
+        String sql = "SELECT COALESCE(SUM(" + column + "), 0) AS total FROM users";
 
         try (Connection conn = DatabaseConnector.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            stmt.setString(1, email);
-
-            ResultSet rs = stmt.executeQuery();
+             PreparedStatement stmt = conn.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
 
             if (rs.next()) {
-                return rs.getInt(column);
+                return rs.getInt("total");
             }
 
         } catch (SQLException e) {
@@ -114,96 +225,21 @@ public class DatabaseMethods {
 
         return 0;
     }
-    
-public static boolean incrementReports(String email) {
-    return incrementCount(email, "my_reports");
-}
 
-public static boolean incrementPending(String email) {
-    return incrementCount(email, "pending");
-}
-
-public static boolean incrementResolved(String email) {
-    return incrementCount(email, "resolved");
-}
-
-private static boolean incrementCount(String email, String column) {
-
-    String sql = "UPDATE users SET " + column + " = " + column + " + 1 WHERE email = ?";
-
-    try (Connection conn = DatabaseConnector.getConnection();
-         PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-        stmt.setString(1, email);
-        return stmt.executeUpdate() > 0;
-
-    } catch (SQLException e) {
-        e.printStackTrace();
-        return false;
-        }
+    public static int getTotalReports() {
+        return getTotalCount("my_reports");
     }
 
-public static boolean submitReport(
-        String email,
-        String studentName,
-        String dateReported,
-        String location,
-        String computerNumber,
-        String problemDescription) {
-
-    String insertSQL = "INSERT INTO reports "
-            + "(email, student_name, date_reported, location, computer_number, problem_description) "
-            + "VALUES (?, ?, ?, ?, ?, ?)";
-
-    String updateSQL = "UPDATE users SET "
-            + "my_reports = my_reports + 1, "
-            + "pending = pending + 1 "
-            + "WHERE email = ?";
-
-    try (Connection conn = DatabaseConnector.getConnection()) {
-
-        conn.setAutoCommit(false);
-
-        try (
-            PreparedStatement insertStmt = conn.prepareStatement(insertSQL);
-            PreparedStatement updateStmt = conn.prepareStatement(updateSQL)
-        ) {
-
-            // Insert report
-            insertStmt.setString(1, email);
-            insertStmt.setString(2, studentName);
-            insertStmt.setString(3, dateReported);
-            insertStmt.setString(4, location);
-            insertStmt.setString(5, computerNumber);
-            insertStmt.setString(6, problemDescription);
-
-            insertStmt.executeUpdate();
-
-            // Increment user counters
-            updateStmt.setString(1, email);
-
-            int updated = updateStmt.executeUpdate();
-
-            if (updated == 0) {
-                throw new SQLException("User account not found.");
-            }
-
-            conn.commit();
-            return true;
-
-        } catch (SQLException e) {
-
-            conn.rollback();
-            e.printStackTrace();
-            return false;
-
-        } finally {
-            conn.setAutoCommit(true);
-        }
-
-    } catch (SQLException e) {
-        e.printStackTrace();
-        return false;
+    public static int getTotalPending() {
+        return getTotalCount("pending");
     }
-}
+
+    public static int getTotalInProgress() {
+        return getTotalCount("in_progress");
+    }
+
+    public static int getTotalResolved() {
+        return getTotalCount("resolved");
+    }
+
 }

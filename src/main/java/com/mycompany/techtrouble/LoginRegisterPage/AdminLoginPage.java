@@ -4,6 +4,7 @@
  */
 package com.mycompany.techtrouble.LoginRegisterPage;
 
+import com.mycompany.techtrouble.AdminLaunchPage.AdminMainScreenTechTrouble;
 import java.awt.Color;
 import java.awt.GradientPaint;
 import java.awt.Graphics;
@@ -11,6 +12,7 @@ import java.awt.Graphics2D;
 import javax.swing.JPanel;
 import javax.swing.ImageIcon;
 import java.awt.Image;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Morfe
@@ -22,6 +24,9 @@ public class AdminLoginPage extends javax.swing.JFrame {
     /**
      * Creates new form LoginPage
      */
+    
+    private String email, password;
+    
     public AdminLoginPage() {
          initComponents();
 }
@@ -42,19 +47,18 @@ public class AdminLoginPage extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         roundedFieldPanel1 = new com.mycompany.techtrouble.RoundedFieldPanel();
-        roundedTextField4 = new com.mycompany.techtrouble.RoundedTextField();
+        txtfield_email = new com.mycompany.techtrouble.RoundedTextField();
         roundedFieldPanel2 = new com.mycompany.techtrouble.RoundedFieldPanel();
-        roundedTextField2 = new com.mycompany.techtrouble.RoundedTextField();
-        jLabel5 = new javax.swing.JLabel();
+        txtfield_password = new com.mycompany.techtrouble.RoundedTextField();
         customCheckBox1 = new com.mycompany.techtrouble.CustomCheckBox();
-        roundedButtonLogin2 = new com.mycompany.techtrouble.RoundedButtonLogin();
+        btn_login = new com.mycompany.techtrouble.RoundedButtonLogin();
         jLabel4 = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(222, 224, 228));
-        jLabel1.setText("Login");
+        jLabel1.setText("Admin");
 
         jLabel2.setFont(new java.awt.Font("Gadugi", 0, 18)); // NOI18N
         jLabel2.setForeground(new java.awt.Color(190, 194, 201));
@@ -66,9 +70,9 @@ public class AdminLoginPage extends javax.swing.JFrame {
 
         roundedFieldPanel1.setBackground(new java.awt.Color(217, 217, 217));
 
-        roundedTextField4.setBackground(new java.awt.Color(217, 217, 217));
-        roundedTextField4.setForeground(new java.awt.Color(11, 11, 11));
-        roundedTextField4.setFont(new java.awt.Font("Gadugi", 0, 14)); // NOI18N
+        txtfield_email.setBackground(new java.awt.Color(217, 217, 217));
+        txtfield_email.setForeground(new java.awt.Color(11, 11, 11));
+        txtfield_email.setFont(new java.awt.Font("Gadugi", 0, 14)); // NOI18N
 
         javax.swing.GroupLayout roundedFieldPanel1Layout = new javax.swing.GroupLayout(roundedFieldPanel1);
         roundedFieldPanel1.setLayout(roundedFieldPanel1Layout);
@@ -76,23 +80,23 @@ public class AdminLoginPage extends javax.swing.JFrame {
             roundedFieldPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundedFieldPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(roundedTextField4, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
+                .addComponent(txtfield_email, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
                 .addContainerGap())
         );
         roundedFieldPanel1Layout.setVerticalGroup(
             roundedFieldPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundedFieldPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(roundedTextField4, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtfield_email, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
         roundedFieldPanel2.setBackground(new java.awt.Color(217, 217, 217));
 
-        roundedTextField2.setBackground(new java.awt.Color(217, 217, 217));
-        roundedTextField2.setForeground(new java.awt.Color(11, 11, 11));
-        roundedTextField2.setFont(new java.awt.Font("Gadugi", 0, 14)); // NOI18N
-        roundedTextField2.addActionListener(this::roundedTextField2ActionPerformed);
+        txtfield_password.setBackground(new java.awt.Color(217, 217, 217));
+        txtfield_password.setForeground(new java.awt.Color(11, 11, 11));
+        txtfield_password.setFont(new java.awt.Font("Gadugi", 0, 14)); // NOI18N
+        txtfield_password.addActionListener(this::txtfield_passwordActionPerformed);
 
         javax.swing.GroupLayout roundedFieldPanel2Layout = new javax.swing.GroupLayout(roundedFieldPanel2);
         roundedFieldPanel2.setLayout(roundedFieldPanel2Layout);
@@ -100,58 +104,52 @@ public class AdminLoginPage extends javax.swing.JFrame {
             roundedFieldPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundedFieldPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(roundedTextField2, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
+                .addComponent(txtfield_password, javax.swing.GroupLayout.DEFAULT_SIZE, 308, Short.MAX_VALUE)
                 .addContainerGap())
         );
         roundedFieldPanel2Layout.setVerticalGroup(
             roundedFieldPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundedFieldPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(roundedTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtfield_password, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-
-        jLabel5.setFont(new java.awt.Font("Gadugi", 0, 12)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(190, 194, 201));
-        jLabel5.setText("<html><u>Dont have an account yet?</u></html>");
-        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         customCheckBox1.setBackground(new java.awt.Color(190, 194, 201));
         customCheckBox1.setForeground(new java.awt.Color(190, 194, 201));
         customCheckBox1.setText("Remember me");
         customCheckBox1.addActionListener(this::customCheckBox1ActionPerformed);
 
-        roundedButtonLogin2.setText("Login");
-        roundedButtonLogin2.setFont(new java.awt.Font("Gadugi", 0, 18)); // NOI18N
-        roundedButtonLogin2.addActionListener(this::roundedButtonLogin2ActionPerformed);
+        btn_login.setText("Login");
+        btn_login.setFont(new java.awt.Font("Gadugi", 0, 18)); // NOI18N
+        btn_login.addActionListener(this::btn_loginActionPerformed);
 
         javax.swing.GroupLayout roundedCorners1Layout = new javax.swing.GroupLayout(roundedCorners1);
         roundedCorners1.setLayout(roundedCorners1Layout);
         roundedCorners1Layout.setHorizontalGroup(
             roundedCorners1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundedCorners1Layout.createSequentialGroup()
+            .addGroup(roundedCorners1Layout.createSequentialGroup()
                 .addContainerGap(84, Short.MAX_VALUE)
                 .addGroup(roundedCorners1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundedCorners1Layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addGap(175, 175, 175))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundedCorners1Layout.createSequentialGroup()
                         .addGroup(roundedCorners1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel3)
                             .addComponent(jLabel2)
                             .addComponent(customCheckBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5, javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(roundedFieldPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(roundedFieldPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(roundedButtonLogin2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addGap(76, 76, 76))))
+                            .addComponent(btn_login, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addGap(76, 76, 76))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, roundedCorners1Layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(158, 158, 158))))
         );
         roundedCorners1Layout.setVerticalGroup(
             roundedCorners1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundedCorners1Layout.createSequentialGroup()
-                .addGap(33, 33, 33)
+                .addGap(35, 35, 35)
                 .addComponent(jLabel1)
-                .addGap(28, 28, 28)
+                .addGap(26, 26, 26)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(roundedFieldPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -162,10 +160,8 @@ public class AdminLoginPage extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addComponent(customCheckBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(37, 37, 37)
-                .addComponent(roundedButtonLogin2, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(45, 45, 45)
-                .addComponent(jLabel5)
-                .addContainerGap(85, Short.MAX_VALUE))
+                .addComponent(btn_login, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(146, Short.MAX_VALUE))
         );
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/LoginPageLogo.png"))); // NOI18N
@@ -208,17 +204,40 @@ public class AdminLoginPage extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void roundedTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_roundedTextField2ActionPerformed
+    private void txtfield_passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtfield_passwordActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_roundedTextField2ActionPerformed
+    }//GEN-LAST:event_txtfield_passwordActionPerformed
 
     private void customCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customCheckBox1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_customCheckBox1ActionPerformed
 
-    private void roundedButtonLogin2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_roundedButtonLogin2ActionPerformed
+    private void btn_loginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_loginActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_roundedButtonLogin2ActionPerformed
+        email = "admin@dasmarinas.sti.edu.ph";
+        password = "efacc4001e857f7eba4ae781c2932dedf843865e";
+        
+        String emailInput = txtfield_email.getText();
+        String passwordInput = txtfield_password.getText();
+        
+        if (emailInput.isEmpty() || passwordInput.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please fill all fields", "Error", JOptionPane.ERROR_MESSAGE);
+        }
+        
+        if (!emailInput.equals(email)) {
+            JOptionPane.showMessageDialog(this, "Incorrect email, please try again.", "Error", JOptionPane.ERROR_MESSAGE);
+        } else if (!passwordInput.equals(password)) {
+            JOptionPane.showMessageDialog(this, "Incorrect password, please try again.", "Error", JOptionPane.ERROR_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this, "Login successful, welcome admin");
+            
+            AdminMainScreenTechTrouble mainscreen = new AdminMainScreenTechTrouble(email);
+            mainscreen.setVisible(true);
+            mainscreen.setLocationRelativeTo(null);
+            
+            this.dispose();
+        }
+    }//GEN-LAST:event_btn_loginActionPerformed
 
     /**
      * @param args the command line arguments
@@ -246,18 +265,17 @@ public class AdminLoginPage extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private com.mycompany.techtrouble.RoundedButtonLogin btn_login;
     private com.mycompany.techtrouble.CustomCheckBox customCheckBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private com.mycompany.techtrouble.JPanelGradient jPanelGradient1;
-    private com.mycompany.techtrouble.RoundedButtonLogin roundedButtonLogin2;
     private com.mycompany.techtrouble.RoundedCorners roundedCorners1;
     private com.mycompany.techtrouble.RoundedFieldPanel roundedFieldPanel1;
     private com.mycompany.techtrouble.RoundedFieldPanel roundedFieldPanel2;
-    private com.mycompany.techtrouble.RoundedTextField roundedTextField2;
-    private com.mycompany.techtrouble.RoundedTextField roundedTextField4;
+    private com.mycompany.techtrouble.RoundedTextField txtfield_email;
+    private com.mycompany.techtrouble.RoundedTextField txtfield_password;
     // End of variables declaration//GEN-END:variables
 }

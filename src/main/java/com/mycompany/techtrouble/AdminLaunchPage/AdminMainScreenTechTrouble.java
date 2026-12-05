@@ -25,10 +25,24 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     private CardLayout cardLayout;
 
     private String email;
-    public AdminMainScreenTechTrouble() {
+    
+
+    
+    public AdminMainScreenTechTrouble(String email) {
         initComponents();
+        
+        this.email = email;
+        label_displayemail.setText(email);
+        
         initializeNavigation();
+       
     }
+    
+    public AdminMainScreenTechTrouble() {
+        this("");
+    }
+    
+
 
     // ==========================================
     // SCALE ICONS
@@ -124,7 +138,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
 
         sideNavigationPanel2 = new com.mycompany.techtrouble.SideNavigationPanel();
         bottomRoundedPanel1 = new com.mycompany.techtrouble.BottomRoundedPanel();
-        jLabel13 = new javax.swing.JLabel();
+        label_displayemail = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         sideNavigationOptions1 = new com.mycompany.techtrouble.SideNavigationOptions();
@@ -151,10 +165,10 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
 
         sideNavigationPanel2.setPreferredSize(new java.awt.Dimension(379, 605));
 
-        jLabel13.setBackground(new java.awt.Color(224, 236, 255));
-        jLabel13.setFont(new java.awt.Font("Yu Gothic UI", 0, 14)); // NOI18N
-        jLabel13.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel13.setText("user@dasmarinas.sti.edu.ph");
+        label_displayemail.setBackground(new java.awt.Color(224, 236, 255));
+        label_displayemail.setFont(new java.awt.Font("Yu Gothic UI", 0, 14)); // NOI18N
+        label_displayemail.setForeground(new java.awt.Color(224, 236, 255));
+        label_displayemail.setText("user@dasmarinas.sti.edu.ph");
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Profile.png"))); // NOI18N
 
@@ -170,7 +184,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
                         .addGap(61, 61, 61)
                         .addComponent(jLabel2)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(jLabel13))
+                        .addComponent(label_displayemail))
                     .addGroup(bottomRoundedPanel1Layout.createSequentialGroup()
                         .addGap(93, 93, 93)
                         .addComponent(jLabel7)))
@@ -187,7 +201,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
                         .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 49, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(14, 14, 14))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, bottomRoundedPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel13)
+                        .addComponent(label_displayemail)
                         .addGap(31, 31, 31))))
         );
 
@@ -465,7 +479,6 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
-    private javax.swing.JLabel jLabel13;
     private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
@@ -477,6 +490,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel label_displayemail;
     private com.mycompany.techtrouble.LogOutPanel logOutPanel3;
     private java.awt.Panel panel2;
     private com.mycompany.techtrouble.SideNavigationOptions sideNavigationOptions1;

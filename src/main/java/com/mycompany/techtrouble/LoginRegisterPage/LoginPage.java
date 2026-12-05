@@ -52,7 +52,7 @@ public class LoginPage extends javax.swing.JFrame {
         txtfield_password = new com.mycompany.techtrouble.RoundedTextField();
         no_account = new javax.swing.JLabel();
         customCheckBox1 = new com.mycompany.techtrouble.CustomCheckBox();
-        roundedButtonAdmin1 = new com.mycompany.techtrouble.RoundedButtonAdmin();
+        btn_admin = new com.mycompany.techtrouble.RoundedButtonAdmin();
         btn_Login = new com.mycompany.techtrouble.RoundedButtonLogin();
         jLabel4 = new javax.swing.JLabel();
 
@@ -132,9 +132,9 @@ public class LoginPage extends javax.swing.JFrame {
         customCheckBox1.setText("Remember me");
         customCheckBox1.addActionListener(this::customCheckBox1ActionPerformed);
 
-        roundedButtonAdmin1.setText("Admin");
-        roundedButtonAdmin1.setFont(new java.awt.Font("Gadugi", 0, 18)); // NOI18N
-        roundedButtonAdmin1.addActionListener(this::roundedButtonAdmin1ActionPerformed);
+        btn_admin.setText("Admin");
+        btn_admin.setFont(new java.awt.Font("Gadugi", 0, 18)); // NOI18N
+        btn_admin.addActionListener(this::btn_adminActionPerformed);
 
         btn_Login.setText("Login");
         btn_Login.setFont(new java.awt.Font("Gadugi", 0, 18)); // NOI18N
@@ -158,7 +158,7 @@ public class LoginPage extends javax.swing.JFrame {
                                     .addComponent(roundedFieldPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addComponent(roundedFieldPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(javax.swing.GroupLayout.Alignment.LEADING, roundedCorners1Layout.createSequentialGroup()
-                                        .addComponent(roundedButtonAdmin1, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(btn_admin, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)
                                         .addGap(40, 40, 40)
                                         .addComponent(btn_Login, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE)))))
                         .addGap(76, 76, 76))
@@ -183,7 +183,7 @@ public class LoginPage extends javax.swing.JFrame {
                 .addComponent(customCheckBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(34, 34, 34)
                 .addGroup(roundedCorners1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(roundedButtonAdmin1, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btn_admin, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btn_Login, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(48, 48, 48)
                 .addComponent(no_account)
@@ -238,9 +238,13 @@ public class LoginPage extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_customCheckBox1ActionPerformed
 
-    private void roundedButtonAdmin1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_roundedButtonAdmin1ActionPerformed
+    private void btn_adminActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btn_adminActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_roundedButtonAdmin1ActionPerformed
+        
+        AdminLoginPage admin = new AdminLoginPage();
+        admin.setVisible(true);
+        admin.setLocationRelativeTo(null);
+    }//GEN-LAST:event_btn_adminActionPerformed
 
     private void no_accountClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_no_accountClicked
         // TODO add your handling code here:
@@ -313,6 +317,7 @@ public class LoginPage extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.mycompany.techtrouble.RoundedButtonLogin btn_Login;
+    private com.mycompany.techtrouble.RoundedButtonAdmin btn_admin;
     private com.mycompany.techtrouble.CustomCheckBox customCheckBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -320,7 +325,6 @@ public class LoginPage extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel4;
     private com.mycompany.techtrouble.JPanelGradient jPanelGradient1;
     private javax.swing.JLabel no_account;
-    private com.mycompany.techtrouble.RoundedButtonAdmin roundedButtonAdmin1;
     private com.mycompany.techtrouble.RoundedCorners roundedCorners1;
     private com.mycompany.techtrouble.RoundedFieldPanel roundedFieldPanel1;
     private com.mycompany.techtrouble.RoundedFieldPanel roundedFieldPanel2;
