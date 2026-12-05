@@ -1,37 +1,64 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators;
 
-/**
- *
- * @author Morfe
- */
 import java.awt.*;
-import java.awt.geom.RoundRectangle2D;
 import javax.swing.*;
 
 public class PendingIndicator extends JPanel {
 
-    private int radius = 28;
+    private int radius = 20;
+    private JLabel title;
 
     public PendingIndicator() {
         setOpaque(false);
-        setBackground(Color.decode("#C79E48"));
-        
-     JLabel title = new JLabel("Pending");
+        setLayout(null);
 
+        setPreferredSize(new Dimension(130, 35));
+        setMinimumSize(new Dimension(130, 35));
+
+        title = new JLabel("Pending", SwingConstants.CENTER);
         title.setFont(new Font("Gadugi", Font.BOLD, 14));
         title.setForeground(Color.WHITE);
-
-        title.setBounds(20, 20, 200, 30);
+        title.setBounds(0, 0, 130, 35);
 
         add(title);
     }
 
+    public void setStatus(String status) {
+
+        if (status == null) {
+            status = "Unknown";
+        }
+
+        title.setText(status);
+
+        switch (status.trim().toLowerCase()) {
+
+            case "pending":
+                setBackground(Color.decode("#C79E48"));
+                break;
+
+            case "in-progress":
+            case "in progress":
+                setBackground(Color.decode("#1952A9"));
+                break;
+
+            case "resolved":
+                setBackground(Color.decode("#4CAF50"));
+                break;
+
+            default:
+                setBackground(Color.GRAY);
+                break;
+        }
+
+        repaint();
+    }
+
     @Override
     protected void paintComponent(Graphics g) {
+        super.paintComponent(g);
+
         Graphics2D g2 = (Graphics2D) g.create();
 
         g2.setRenderingHint(
@@ -40,7 +67,6 @@ public class PendingIndicator extends JPanel {
         );
 
         g2.setColor(getBackground());
-
         g2.fillRoundRect(
             0, 0,
             getWidth(), getHeight(),
@@ -55,4 +81,3 @@ public class PendingIndicator extends JPanel {
         repaint();
     }
 }
- 

@@ -5,6 +5,8 @@
 package com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment;
 
 import DatabaseHandler.DatabaseMethods;
+import DatabaseHandler.ReportData;
+import java.util.ArrayList;
 
 /**
  *
@@ -21,9 +23,71 @@ public class AdminHomeFragment extends javax.swing.JPanel {
         label_totalreports.setText(String.valueOf(DatabaseMethods.getTotalReports()));
         label_pending.setText(String.valueOf(DatabaseMethods.getTotalPending()));
         label_resolve.setText(String.valueOf(DatabaseMethods.getTotalResolved()));
-        
-        
+        loadRecentReports();
     }
+
+private void loadRecentReports() {
+
+    ArrayList<ReportData> reports = DatabaseMethods.getRecentReports();
+
+    // Hide all cards first
+    homeRecentReportPanel11.setVisible(false);
+    homeRecentReportPanel121.setVisible(false);
+    homeRecentReportPanel12.setVisible(false);
+
+    // First report
+    if (reports.size() > 0) {
+
+        ReportData r1 = reports.get(0);
+
+        label_studentname.setText(r1.getStudentName());
+        label_compNum.setText(r1.getCompNum());
+        label_location.setText(r1.getLocation());
+        
+        indicator_status.setStatus(r1.getStatus());
+
+        homeRecentReportPanel11.setVisible(true);
+    }
+
+    // Second report
+    if (reports.size() > 1) {
+
+        ReportData r2 = reports.get(1);
+
+        jLabel33.setText(r2.getStudentName());
+        jLabel34.setText(r2.getCompNum());
+        jLabel37.setText(r2.getLocation());
+
+        inProgressIndicator1.setStatus(r2.getStatus());
+
+        homeRecentReportPanel121.setVisible(true);
+    }
+
+    // Third report
+    if (reports.size() > 2) {
+
+        ReportData r3 = reports.get(2);
+
+        jLabel35.setText(r3.getStudentName());
+        jLabel36.setText(r3.getCompNum());
+        jLabel38.setText(r3.getLocation());
+
+        resolveIndicator1.setStatus(r3.getStatus());
+
+        homeRecentReportPanel12.setVisible(true);
+    }
+
+    mainBackgroundPanels5.revalidate();
+    mainBackgroundPanels5.repaint();
+    
+    for (ReportData report : reports) {
+    System.out.println("Student: " + report.getStudentName());
+    System.out.println("Computer: " + report.getCompNum());
+    System.out.println("Location: [" + report.getLocation() + "]");
+    System.out.println("-------------------------");
+}
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -54,17 +118,20 @@ public class AdminHomeFragment extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         viewAllReportBTN1 = new com.mycompany.techtrouble.AdminLaunchPage.ViewAllReportBTN();
         homeRecentReportPanel11 = new com.mycompany.techtrouble.AdminLaunchPage.HomeRecentReportPanel1();
-        jLabel30 = new javax.swing.JLabel();
-        jLabel24 = new javax.swing.JLabel();
-        pendingIndicator2 = new com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators.PendingIndicator();
+        label_studentname = new javax.swing.JLabel();
+        label_location = new javax.swing.JLabel();
+        indicator_status = new com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators.PendingIndicator();
+        label_compNum = new javax.swing.JLabel();
         homeRecentReportPanel121 = new com.mycompany.techtrouble.AdminLaunchPage.HomeRecentReportPanel12();
         jLabel33 = new javax.swing.JLabel();
         jLabel34 = new javax.swing.JLabel();
         inProgressIndicator1 = new com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators.InProgressIndicator();
+        jLabel37 = new javax.swing.JLabel();
         homeRecentReportPanel12 = new com.mycompany.techtrouble.AdminLaunchPage.HomeRecentReportPanel1();
         jLabel35 = new javax.swing.JLabel();
         jLabel36 = new javax.swing.JLabel();
         resolveIndicator1 = new com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators.ResolveIndicator();
+        jLabel38 = new javax.swing.JLabel();
         mainBackgroundPanels8 = new com.mycompany.techtrouble.MainBackgroundPanels();
         jLabel25 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -215,14 +282,20 @@ public class AdminHomeFragment extends javax.swing.JPanel {
         viewAllReportBTN1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 14)); // NOI18N
         viewAllReportBTN1.addActionListener(this::viewAllReportBTN1ActionPerformed);
 
-        jLabel30.setBackground(new java.awt.Color(224, 236, 255));
-        jLabel30.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
-        jLabel30.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel30.setText("TT-001");
+        homeRecentReportPanel11.setPreferredSize(new java.awt.Dimension(645, 160));
 
-        jLabel24.setFont(new java.awt.Font("Segoe UI Semibold", 0, 20)); // NOI18N
-        jLabel24.setForeground(new java.awt.Color(136, 156, 189));
-        jLabel24.setText("PC 1 Lab 2");
+        label_studentname.setBackground(new java.awt.Color(224, 236, 255));
+        label_studentname.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
+        label_studentname.setForeground(new java.awt.Color(224, 236, 255));
+        label_studentname.setText("TT-001");
+
+        label_location.setFont(new java.awt.Font("Segoe UI Semibold", 0, 20)); // NOI18N
+        label_location.setForeground(new java.awt.Color(136, 156, 189));
+        label_location.setText("Lab 1");
+
+        label_compNum.setFont(new java.awt.Font("Segoe UI Semibold", 0, 20)); // NOI18N
+        label_compNum.setForeground(new java.awt.Color(136, 156, 189));
+        label_compNum.setText("PC 1");
 
         javax.swing.GroupLayout homeRecentReportPanel11Layout = new javax.swing.GroupLayout(homeRecentReportPanel11);
         homeRecentReportPanel11.setLayout(homeRecentReportPanel11Layout);
@@ -230,27 +303,29 @@ public class AdminHomeFragment extends javax.swing.JPanel {
             homeRecentReportPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(homeRecentReportPanel11Layout.createSequentialGroup()
                 .addGap(52, 52, 52)
-                .addGroup(homeRecentReportPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(homeRecentReportPanel11Layout.createSequentialGroup()
-                        .addGap(6, 6, 6)
-                        .addComponent(jLabel24)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(homeRecentReportPanel11Layout.createSequentialGroup()
-                        .addComponent(jLabel30)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 268, Short.MAX_VALUE)
-                        .addComponent(pendingIndicator2, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(34, 34, 34))))
+                .addComponent(label_studentname)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 270, Short.MAX_VALUE)
+                .addComponent(indicator_status, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(34, 34, 34))
+            .addGroup(homeRecentReportPanel11Layout.createSequentialGroup()
+                .addGap(63, 63, 63)
+                .addComponent(label_compNum)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(label_location)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         homeRecentReportPanel11Layout.setVerticalGroup(
             homeRecentReportPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(homeRecentReportPanel11Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
+                .addGap(27, 27, 27)
                 .addGroup(homeRecentReportPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel30)
-                    .addComponent(pendingIndicator2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(label_studentname)
+                    .addComponent(indicator_status, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel24)
-                .addContainerGap(33, Short.MAX_VALUE))
+                .addGroup(homeRecentReportPanel11Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(label_location)
+                    .addComponent(label_compNum))
+                .addContainerGap(36, Short.MAX_VALUE))
         );
 
         jLabel33.setBackground(new java.awt.Color(224, 236, 255));
@@ -260,7 +335,11 @@ public class AdminHomeFragment extends javax.swing.JPanel {
 
         jLabel34.setFont(new java.awt.Font("Segoe UI Semibold", 0, 20)); // NOI18N
         jLabel34.setForeground(new java.awt.Color(136, 156, 189));
-        jLabel34.setText("PC 6 Lab 2");
+        jLabel34.setText("PC 6");
+
+        jLabel37.setFont(new java.awt.Font("Segoe UI Semibold", 0, 20)); // NOI18N
+        jLabel37.setForeground(new java.awt.Color(136, 156, 189));
+        jLabel37.setText("Lab 1");
 
         javax.swing.GroupLayout homeRecentReportPanel121Layout = new javax.swing.GroupLayout(homeRecentReportPanel121);
         homeRecentReportPanel121.setLayout(homeRecentReportPanel121Layout);
@@ -272,6 +351,8 @@ public class AdminHomeFragment extends javax.swing.JPanel {
                     .addGroup(homeRecentReportPanel121Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addComponent(jLabel34)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel37)
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(homeRecentReportPanel121Layout.createSequentialGroup()
                         .addComponent(jLabel33)
@@ -287,9 +368,13 @@ public class AdminHomeFragment extends javax.swing.JPanel {
                     .addComponent(jLabel33)
                     .addComponent(inProgressIndicator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel34)
+                .addGroup(homeRecentReportPanel121Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel34)
+                    .addComponent(jLabel37))
                 .addContainerGap(33, Short.MAX_VALUE))
         );
+
+        homeRecentReportPanel12.setPreferredSize(new java.awt.Dimension(645, 160));
 
         jLabel35.setBackground(new java.awt.Color(224, 236, 255));
         jLabel35.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
@@ -298,7 +383,11 @@ public class AdminHomeFragment extends javax.swing.JPanel {
 
         jLabel36.setFont(new java.awt.Font("Segoe UI Semibold", 0, 20)); // NOI18N
         jLabel36.setForeground(new java.awt.Color(136, 156, 189));
-        jLabel36.setText("PC 7 Lab 1");
+        jLabel36.setText("PC 7");
+
+        jLabel38.setFont(new java.awt.Font("Segoe UI Semibold", 0, 20)); // NOI18N
+        jLabel38.setForeground(new java.awt.Color(136, 156, 189));
+        jLabel38.setText("Lab 1");
 
         javax.swing.GroupLayout homeRecentReportPanel12Layout = new javax.swing.GroupLayout(homeRecentReportPanel12);
         homeRecentReportPanel12.setLayout(homeRecentReportPanel12Layout);
@@ -310,10 +399,12 @@ public class AdminHomeFragment extends javax.swing.JPanel {
                     .addGroup(homeRecentReportPanel12Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addComponent(jLabel36)
-                        .addContainerGap(492, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel38)
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(homeRecentReportPanel12Layout.createSequentialGroup()
                         .addComponent(jLabel35)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 270, Short.MAX_VALUE)
                         .addComponent(resolveIndicator1, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(34, 34, 34))))
         );
@@ -325,7 +416,9 @@ public class AdminHomeFragment extends javax.swing.JPanel {
                     .addComponent(jLabel35)
                     .addComponent(resolveIndicator1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel36)
+                .addGroup(homeRecentReportPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel36)
+                    .addComponent(jLabel38))
                 .addContainerGap(33, Short.MAX_VALUE))
         );
 
@@ -482,29 +575,33 @@ public class AdminHomeFragment extends javax.swing.JPanel {
     private com.mycompany.techtrouble.AdminLaunchPage.HomeRecentReportPanel1 homeRecentReportPanel12;
     private com.mycompany.techtrouble.AdminLaunchPage.HomeRecentReportPanel12 homeRecentReportPanel121;
     private com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators.InProgressIndicator inProgressIndicator1;
+    private com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators.PendingIndicator indicator_status;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
     private javax.swing.JLabel jLabel23;
-    private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel27;
     private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel32;
     private javax.swing.JLabel jLabel33;
     private javax.swing.JLabel jLabel34;
     private javax.swing.JLabel jLabel35;
     private javax.swing.JLabel jLabel36;
+    private javax.swing.JLabel jLabel37;
+    private javax.swing.JLabel jLabel38;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel label_compNum;
+    private javax.swing.JLabel label_location;
     private javax.swing.JLabel label_pending;
     private javax.swing.JLabel label_resolve;
+    private javax.swing.JLabel label_studentname;
     private javax.swing.JLabel label_totaldevice;
     private javax.swing.JLabel label_totalreports;
     private com.mycompany.techtrouble.MainBackgroundPanels mainBackgroundPanels4;
@@ -512,7 +609,6 @@ public class AdminHomeFragment extends javax.swing.JPanel {
     private com.mycompany.techtrouble.MainBackgroundPanels mainBackgroundPanels6;
     private com.mycompany.techtrouble.MainBackgroundPanels mainBackgroundPanels7;
     private com.mycompany.techtrouble.MainBackgroundPanels mainBackgroundPanels8;
-    private com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators.PendingIndicator pendingIndicator2;
     private com.mycompany.techtrouble.AdminLaunchPage.AdminIndicators.ResolveIndicator resolveIndicator1;
     private com.mycompany.techtrouble.AdminLaunchPage.ViewAllReportBTN viewAllReportBTN1;
     // End of variables declaration//GEN-END:variables

@@ -3,6 +3,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.ResultSet;
+import java.util.ArrayList;
 
 public class DatabaseMethods {
     public static boolean registerUser(
@@ -241,5 +242,36 @@ public class DatabaseMethods {
     public static int getTotalResolved() {
         return getTotalCount("resolved");
     }
+public static ArrayList<ReportData> getRecentReports() {
 
+    ArrayList<ReportData> reports = new ArrayList<>();
+
+    String sql = "SELECT report_id, student_name, computer_number, location, status "
+               + "FROM reports "
+               + "ORDER BY report_id DESC "
+               + "LIMIT 3";
+
+    try (Connection conn = DatabaseConnector.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+
+            ReportData report = new ReportData(
+                rs.getInt("report_id"),
+                rs.getString("student_name"),
+                rs.getString("computer_number"),
+                rs.getString("location"),
+                rs.getString("status")
+            );
+
+            reports.add(report);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return reports;
+}
 }
