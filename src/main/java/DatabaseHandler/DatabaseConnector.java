@@ -1,45 +1,28 @@
+
 package DatabaseHandler;
+
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
-
+import io.github.cdimascio.dotenv.Dotenv;
 
 public class DatabaseConnector {
-    
-        private static final String URL =
-        "jdbc:mysql://localhost:3306/student_accounts";
 
-    private static final String USER = "root";
-    private static final String PASSWORD = "andrew";
+    private static final Dotenv dotenv = Dotenv.configure()
+            .ignoreIfMissing()
+            .load();
 
-    public static Connection getConnection() {
+    private static final String URL =
+            dotenv.get("DB_URL");
 
-        // Identify the method that called getConnection()
-        StackTraceElement caller = Thread.currentThread()
-            .getStackTrace()[2];
+    private static final String USER =
+            dotenv.get("DB_USERNAME");
 
-        System.out.println(
-            "Database connection requested by: "
-            + caller.getClassName()
-            + "."
-            + caller.getMethodName()
-            + ")"
-        );
+    private static final String PASSWORD =
+            dotenv.get("DB_PASSWORD");
 
-        try {
-            Connection conn = DriverManager.getConnection(
-                URL, USER, PASSWORD
-            );
+    public static Connection getConnection() throws SQLException {
 
-            System.out.println("Connected to MySQL!");
-
-            return conn;
-
-        } catch (SQLException e) {
-            System.out.println("Connection Failed!");
-            e.printStackTrace();
-            return null;
-        }
+        return DriverManager.getConnection(URL, USER, PASSWORD);
     }
-    
 }

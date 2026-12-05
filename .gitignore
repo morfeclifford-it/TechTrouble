@@ -1,1 +1,26 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Java compiled files
+*.class
+*.jar
+
+# Maven
 target/
+
+# NetBeans
+nbproject/private/
+build/
+dist/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# IDE files
+.idea/
+*.iml
+
+# Logs
+*.log
