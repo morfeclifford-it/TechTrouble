@@ -14,7 +14,7 @@ import javax.swing.*;
 
 public class ComputerPagePanel extends JPanel {
 
-       private int radius = 30;
+       private int radius = 40;
     private int shadowSpread = 18;
 
     private Color backgroundColor = Color.decode("#DEE8F9");

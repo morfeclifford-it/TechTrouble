@@ -14,7 +14,7 @@ import javax.swing.*;
 
 public class MainBackgroundPanels extends JPanel {
 
-    private int radius = 30;
+    private int radius = 50;
     private int shadowSpread = 15;
     private float strokeWidth = 3f;
 

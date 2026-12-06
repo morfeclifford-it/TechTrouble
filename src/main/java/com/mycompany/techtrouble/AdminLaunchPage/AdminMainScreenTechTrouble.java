@@ -13,9 +13,18 @@ import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
 import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminHomeFragment;
-import com.mycompany.techtrouble.PageFragments.LaboratoriesPageFragment;
-import com.mycompany.techtrouble.PageFragments.ReportProblemFragment;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminComputerPageFragment;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminRecentReportFragment;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminUserManagementFragment;
 import com.mycompany.techtrouble.SideNavigationOptions;
+
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminLab1;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminLab2;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminLab3;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminLab4;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminBMMALab;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminTESDALab;
+
 
 public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
 
@@ -52,29 +61,41 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     // INITIALIZE PAGE NAVIGATION
     // ==========================================
 
-    private void initializeNavigation() {
+   private void initializeNavigation() {
 
-        cardLayout = new CardLayout();
+    cardLayout = new CardLayout();
+    panel2.setLayout(cardLayout);
 
-        panel2.setLayout(cardLayout);
+    // Computer Laboratories
+    AdminComputerPageFragment computerPage =
+            new AdminComputerPageFragment();
 
-        // Register fragments
-        panel2.add(new AdminHomeFragment(), "HOME");
-        panel2.add(new LaboratoriesPageFragment(), "LABORATORIES");
-        panel2.add(new ReportProblemFragment(email), "REPORT");
+    // Connect laboratory navigation
+    computerPage.setOnLabClick(page -> showPage(page));
 
-        // Register navigation listeners
-        addNavigationClick(sideNavigationOptions1, jLabel1, "HOME");
-        addNavigationClick(sideNavigationOptions5, jLabel5, "LABORATORIES");
-        addNavigationClick(sideNavigationOptions4, jLabel4, "REPORT");
+    // Main pages
+    panel2.add(new AdminHomeFragment(), "HOME");
+    panel2.add(computerPage, "LABORATORIES");
+    panel2.add(new AdminRecentReportFragment(), "REPORT");
+    panel2.add(new AdminUserManagementFragment(), "USER MANAGEMENT");
 
-        // Show Home initially
-        showPage("HOME");
+    // Laboratory pages
+    panel2.add(new AdminLab1(), "ADMIN_LAB_1");
+    panel2.add(new AdminLab2(), "ADMIN_LAB_2");
+    panel2.add(new AdminLab3(), "ADMIN_LAB_3");
+    panel2.add(new AdminLab4(), "ADMIN_LAB_4");
+    panel2.add(new AdminBMMALab(), "ADMIN_BMMA_LAB");
+    panel2.add(new AdminTESDALab(), "ADMIN_TESDA_LAB");
 
-        // Set Home as active initially
-        setActivePanel(sideNavigationOptions1);
-    }
+    // Sidebar navigation
+    addNavigationClick(sideNavigationOptions1, jLabel1, "HOME");
+    addNavigationClick(sideNavigationOptions5, jLabel5, "LABORATORIES");
+    addNavigationClick(sideNavigationOptions4, jLabel4, "REPORT");
+    addNavigationClick(sideNavigationOptions7, jLabel14, "USER MANAGEMENT");
 
+    showPage("HOME");
+    setActivePanel(sideNavigationOptions1);
+}
     // ==========================================
     // NAVIGATION CLICK LISTENERS
     // ==========================================
@@ -106,14 +127,20 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
 
     private void setActivePanel(SideNavigationOptions activePanel) {
 
-        // Reset all navigation panels
-        sideNavigationOptions1.setActive(false);
-        sideNavigationOptions5.setActive(false);
-        sideNavigationOptions4.setActive(false);
+    // Reset all navigation panels
+    sideNavigationOptions1.setActive(false);
+    sideNavigationOptions4.setActive(false);
+    sideNavigationOptions5.setActive(false);
+    sideNavigationOptions6.setActive(false);
+    sideNavigationOptions7.setActive(false);
 
-        // Highlight selected panel
-        activePanel.setActive(true);
-    }
+    // Highlight the selected panel
+    activePanel.setActive(true);
+
+    // Refresh sidebar
+    sideNavigationPanel2.revalidate();
+    sideNavigationPanel2.repaint();
+}
 
     // ==========================================
     // DISPLAY SELECTED FRAGMENT
@@ -126,6 +153,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
         panel2.revalidate();
         panel2.repaint();
     }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -280,7 +308,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
                 .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel5)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(125, Short.MAX_VALUE))
         );
         sideNavigationOptions5Layout.setVerticalGroup(
             sideNavigationOptions5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -388,14 +416,14 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
             sideNavigationPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(sideNavigationPanel2Layout.createSequentialGroup()
                 .addGap(19, 19, 19)
-                .addGroup(sideNavigationPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                    .addComponent(bottomRoundedPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(sideNavigationOptions6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(logOutPanel3, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(sideNavigationOptions4, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(sideNavigationOptions5, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(sideNavigationOptions7, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(sideNavigationOptions1, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(sideNavigationPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(sideNavigationOptions5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(bottomRoundedPanel1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sideNavigationOptions6, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(logOutPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sideNavigationOptions4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sideNavigationOptions7, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(sideNavigationOptions1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(18, Short.MAX_VALUE))
         );
         sideNavigationPanel2Layout.setVerticalGroup(
