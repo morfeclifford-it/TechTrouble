@@ -26,6 +26,8 @@ import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelec
 import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminLab4;
 import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminBMMALab;
 import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminTESDALab;
+import com.mycompany.techtrouble.LoginRegisterPage.LoginPage;
+import javax.swing.JOptionPane;
 
 
 public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
@@ -53,7 +55,24 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
         this("");
     }
     
-//SHET NAWALA GAWA KO
+    private void logout() {
+
+    int confirm = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to log out?",
+            "Confirm Logout",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+    );
+
+    if (confirm == JOptionPane.YES_OPTION) {
+
+        LoginPage login = new LoginPage();
+        login.setVisible(true);
+        this.dispose();
+    }
+}
+    
 
     // ==========================================
     // SCALE ICONS
@@ -77,7 +96,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     // Main pages
     panel2.add(new AdminHomeFragment(), "HOME");
     panel2.add(computerPage, "LABORATORIES");
-    panel2.add(new AdminRecentReportFragment(), "REPORT");
+    panel2.add(new AdminRecentReportFragment(email), "REPORT");
     panel2.add(new AdminUserManagementFragment(), "USER MANAGEMENT");
     panel2.add(new AdminMaintenanceHistoryFragment(), "MAINTENANCE HISTORY");
 
@@ -189,7 +208,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
         jLabel14 = new javax.swing.JLabel();
         jLabel17 = new javax.swing.JLabel();
         logOutPanel3 = new com.mycompany.techtrouble.LogOutPanel();
-        jLabel15 = new javax.swing.JLabel();
+        btn_logout = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
         panel2 = new java.awt.Panel();
 
@@ -384,10 +403,15 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        jLabel15.setBackground(new java.awt.Color(224, 236, 255));
-        jLabel15.setFont(new java.awt.Font("Yu Gothic UI", 0, 16)); // NOI18N
-        jLabel15.setForeground(new java.awt.Color(127, 134, 145));
-        jLabel15.setText("Logout");
+        btn_logout.setBackground(new java.awt.Color(224, 236, 255));
+        btn_logout.setFont(new java.awt.Font("Yu Gothic UI", 0, 16)); // NOI18N
+        btn_logout.setForeground(new java.awt.Color(127, 134, 145));
+        btn_logout.setText("Logout");
+        btn_logout.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_logoutMouseClicked(evt);
+            }
+        });
 
         jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logout .png"))); // NOI18N
 
@@ -399,7 +423,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
                 .addGap(21, 21, 21)
                 .addComponent(jLabel18)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel15)
+                .addComponent(btn_logout)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         logOutPanel3Layout.setVerticalGroup(
@@ -407,7 +431,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, logOutPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(logOutPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btn_logout, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(logOutPanel3Layout.createSequentialGroup()
                         .addGap(0, 2, Short.MAX_VALUE)
                         .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -481,6 +505,11 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btn_logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_logoutMouseClicked
+        // TODO add your handling code here:
+        logout();
+    }//GEN-LAST:event_btn_logoutMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -508,11 +537,11 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.mycompany.techtrouble.BottomRoundedPanel bottomRoundedPanel1;
+    private javax.swing.JLabel btn_logout;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel14;
-    private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel16;
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;

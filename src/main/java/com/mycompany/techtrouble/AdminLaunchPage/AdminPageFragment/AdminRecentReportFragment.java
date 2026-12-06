@@ -27,12 +27,13 @@ public class AdminRecentReportFragment extends javax.swing.JPanel {
      * Creates new form AdminHomeFragment
      */
     private CardLayout reportCardLayout;
-
-public AdminRecentReportFragment() {
+    private String email;
+public AdminRecentReportFragment(String email) {
     initComponents();
-
+    this.email = email;
     initializeReportFragments();
     initializeReportNavigation();
+    
 }
 private void initializeReportFragments() {
 
@@ -43,10 +44,10 @@ private void initializeReportFragments() {
 
     jPanel3.setBackground(new java.awt.Color(224, 236, 255));
 
-    AllReportFragment allReports = new AllReportFragment();
-    PendingReportsFragment pendingReports = new PendingReportsFragment();
-    InProgressFragment inProgress = new InProgressFragment();
-    ResolveReportFragment resolvedReports = new ResolveReportFragment();
+    AllReportFragment allReports = new AllReportFragment(email);
+    PendingReportsFragment pendingReports = new PendingReportsFragment(email);
+    InProgressFragment inProgress = new InProgressFragment(email);
+    ResolveReportFragment resolvedReports = new ResolveReportFragment(email);
 
     jPanel3.add(allReports, "ALL");
     jPanel3.add(pendingReports, "PENDING");

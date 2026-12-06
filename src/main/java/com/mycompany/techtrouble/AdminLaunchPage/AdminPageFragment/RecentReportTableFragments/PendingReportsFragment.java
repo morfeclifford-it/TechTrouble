@@ -3,7 +3,21 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.RecentReportTableFragments;
+import DatabaseHandler.DatabaseMethods;
+import DatabaseHandler.ReportData;
+import java.util.ArrayList;
 
+import com.mycompany.techtrouble.AdminLaunchPage.RecentReportTablePanel;
+
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.util.ArrayList;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
+import javax.swing.BorderFactory;
 /**
  *
  * @author Morfe
@@ -13,10 +27,85 @@ public class PendingReportsFragment extends javax.swing.JPanel {
     /**
      * Creates new form AllReportFragment
      */
-    public PendingReportsFragment() {
+    
+    private String email;
+
+    ArrayList<ReportData> reports = DatabaseMethods.getReportsByStatus("Pending");
+    
+    public PendingReportsFragment(String email) {
         initComponents();
+        
+        this.email = email;
+        
+        loadReports();
     }
 
+    private void loadReports() {
+
+    // Clear the existing sample panels
+    jPanel2.removeAll();
+
+    // Arrange report panels vertically
+    jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.Y_AXIS));
+
+    // Get ALL reports with Pending status
+    ArrayList<ReportData> reports =
+            DatabaseMethods.getReportsByStatus("Pending");
+
+    // Generate one panel for every report
+    for (ReportData report : reports) {
+
+        RecentReportTablePanel panel = new RecentReportTablePanel();
+
+        panel.setLayout(new GridLayout(1, 5, 10, 0));
+
+        panel.setPreferredSize(new Dimension(850, 65));
+        panel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 65));
+
+        panel.add(createReportLabel(
+                String.format("RI-%03d", report.getReportId())));
+
+        panel.add(createReportLabel(
+                report.getStudentName()));
+
+        panel.add(createReportLabel(
+                report.getLocation()));
+        
+        panel.add(createReportLabel(
+                report.getDateReported()));
+        
+        panel.add(createReportLabel(
+                report.getCompNum()));
+        
+        panel.add(createReportLabel(
+                report.getStatus()));
+
+        panel.setBorder(
+                BorderFactory.createEmptyBorder(5, 10, 5, 10));
+
+        panel.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+
+        jPanel2.add(panel);
+        jPanel2.add(javax.swing.Box.createVerticalStrut(10));
+    }
+
+    // Refresh the display
+    jPanel2.revalidate();
+    jPanel2.repaint();
+}
+
+private JLabel createReportLabel(String text) {
+
+    JLabel label = new JLabel(
+            text == null ? "" : text,
+            SwingConstants.CENTER
+    );
+
+    label.setFont(new Font("Gadugi", Font.PLAIN, 14));
+    label.setForeground(Color.BLACK);
+
+    return label;
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always

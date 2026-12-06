@@ -29,6 +29,7 @@ public class LoginPage extends javax.swing.JFrame {
          initComponents();
          
          this.setTitle("TechTrouble - Login Page");
+         this.setLocationRelativeTo(null);
 }
    
 
@@ -244,6 +245,7 @@ public class LoginPage extends javax.swing.JFrame {
         AdminLoginPage admin = new AdminLoginPage();
         admin.setVisible(true);
         admin.setLocationRelativeTo(null);
+        this.dispose();
     }//GEN-LAST:event_btn_adminActionPerformed
 
     private void no_accountClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_no_accountClicked

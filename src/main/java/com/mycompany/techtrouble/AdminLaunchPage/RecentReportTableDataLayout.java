@@ -4,6 +4,8 @@
  */
 package com.mycompany.techtrouble.AdminLaunchPage;
 
+import DatabaseHandler.DatabaseMethods;
+
 /**
  *
  * @author Morfe
@@ -13,7 +15,8 @@ public class RecentReportTableDataLayout extends javax.swing.JPanel {
     /**
      * Creates new form RecentReportTableDataLayout
      */
-    public RecentReportTableDataLayout() {
+   
+    public RecentReportTableDataLayout(String email) {
         initComponents();
     }
 
@@ -27,36 +30,36 @@ public class RecentReportTableDataLayout extends javax.swing.JPanel {
     private void initComponents() {
 
         recentReportTablePanel6 = new com.mycompany.techtrouble.AdminLaunchPage.RecentReportTablePanel();
-        jLabel44 = new javax.swing.JLabel();
-        jLabel45 = new javax.swing.JLabel();
-        jLabel46 = new javax.swing.JLabel();
-        jLabel47 = new javax.swing.JLabel();
-        jLabel48 = new javax.swing.JLabel();
-        jLabel49 = new javax.swing.JLabel();
+        txt_reportId = new javax.swing.JLabel();
+        txt_studName = new javax.swing.JLabel();
+        txt_compNum = new javax.swing.JLabel();
+        txt_location = new javax.swing.JLabel();
+        txt_dateReported = new javax.swing.JLabel();
+        txt_status = new javax.swing.JLabel();
 
-        jLabel44.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        jLabel44.setForeground(new java.awt.Color(5, 18, 40));
-        jLabel44.setText("Recent ID");
+        txt_reportId.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        txt_reportId.setForeground(new java.awt.Color(5, 18, 40));
+        txt_reportId.setText("Recent ID");
 
-        jLabel45.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        jLabel45.setForeground(new java.awt.Color(5, 18, 40));
-        jLabel45.setText("Student");
+        txt_studName.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        txt_studName.setForeground(new java.awt.Color(5, 18, 40));
+        txt_studName.setText("Student");
 
-        jLabel46.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        jLabel46.setForeground(new java.awt.Color(5, 18, 40));
-        jLabel46.setText("Device");
+        txt_compNum.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        txt_compNum.setForeground(new java.awt.Color(5, 18, 40));
+        txt_compNum.setText("Device");
 
-        jLabel47.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        jLabel47.setForeground(new java.awt.Color(5, 18, 40));
-        jLabel47.setText("Location");
+        txt_location.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        txt_location.setForeground(new java.awt.Color(5, 18, 40));
+        txt_location.setText("Location");
 
-        jLabel48.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        jLabel48.setForeground(new java.awt.Color(5, 18, 40));
-        jLabel48.setText("Date");
+        txt_dateReported.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        txt_dateReported.setForeground(new java.awt.Color(5, 18, 40));
+        txt_dateReported.setText("Date");
 
-        jLabel49.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
-        jLabel49.setForeground(new java.awt.Color(5, 18, 40));
-        jLabel49.setText("Resolve");
+        txt_status.setFont(new java.awt.Font("Segoe UI Semibold", 0, 14)); // NOI18N
+        txt_status.setForeground(new java.awt.Color(5, 18, 40));
+        txt_status.setText("Resolve");
 
         javax.swing.GroupLayout recentReportTablePanel6Layout = new javax.swing.GroupLayout(recentReportTablePanel6);
         recentReportTablePanel6.setLayout(recentReportTablePanel6Layout);
@@ -64,17 +67,17 @@ public class RecentReportTableDataLayout extends javax.swing.JPanel {
             recentReportTablePanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(recentReportTablePanel6Layout.createSequentialGroup()
                 .addGap(38, 38, 38)
-                .addComponent(jLabel44, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_reportId, javax.swing.GroupLayout.PREFERRED_SIZE, 104, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(53, 53, 53)
-                .addComponent(jLabel45, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_studName, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(60, 60, 60)
-                .addComponent(jLabel46, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_compNum, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(40, 40, 40)
-                .addComponent(jLabel47, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_location, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(40, 40, 40)
-                .addComponent(jLabel48, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_dateReported, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel49, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_status, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(24, 24, 24))
         );
         recentReportTablePanel6Layout.setVerticalGroup(
@@ -82,12 +85,12 @@ public class RecentReportTableDataLayout extends javax.swing.JPanel {
             .addGroup(recentReportTablePanel6Layout.createSequentialGroup()
                 .addGap(22, 22, 22)
                 .addGroup(recentReportTablePanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel49)
-                    .addComponent(jLabel44)
-                    .addComponent(jLabel47)
-                    .addComponent(jLabel48)
-                    .addComponent(jLabel46)
-                    .addComponent(jLabel45))
+                    .addComponent(txt_status)
+                    .addComponent(txt_reportId)
+                    .addComponent(txt_location)
+                    .addComponent(txt_dateReported)
+                    .addComponent(txt_compNum)
+                    .addComponent(txt_studName))
                 .addContainerGap(22, Short.MAX_VALUE))
         );
 
@@ -105,12 +108,12 @@ public class RecentReportTableDataLayout extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel44;
-    private javax.swing.JLabel jLabel45;
-    private javax.swing.JLabel jLabel46;
-    private javax.swing.JLabel jLabel47;
-    private javax.swing.JLabel jLabel48;
-    private javax.swing.JLabel jLabel49;
     private com.mycompany.techtrouble.AdminLaunchPage.RecentReportTablePanel recentReportTablePanel6;
+    private javax.swing.JLabel txt_compNum;
+    private javax.swing.JLabel txt_dateReported;
+    private javax.swing.JLabel txt_location;
+    private javax.swing.JLabel txt_reportId;
+    private javax.swing.JLabel txt_status;
+    private javax.swing.JLabel txt_studName;
     // End of variables declaration//GEN-END:variables
 }

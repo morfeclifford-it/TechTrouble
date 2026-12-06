@@ -217,8 +217,8 @@ public class AdminLoginPage extends javax.swing.JFrame {
         email = "admin@dasmarinas.sti.edu.ph";
         password = "efacc4001e857f7eba4ae781c2932dedf843865e";
         
-        String emailInput = txtfield_email.getText();
-        String passwordInput = txtfield_password.getText();
+        String emailInput = txtfield_email.getText().trim();
+        String passwordInput = txtfield_password.getText().trim();
         
         if (emailInput.isEmpty() || passwordInput.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Please fill all fields", "Error", JOptionPane.ERROR_MESSAGE);

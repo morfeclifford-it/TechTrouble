@@ -8,6 +8,7 @@ package com.mycompany.techtrouble;
  *
  * @author Morfe
  */
+import com.mycompany.techtrouble.LoginRegisterPage.LoginPage;
 import java.awt.CardLayout;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
@@ -15,6 +16,7 @@ import java.awt.event.MouseEvent;
 import com.mycompany.techtrouble.PageFragments.HomePageFragment;
 import com.mycompany.techtrouble.PageFragments.LaboratoriesPageFragment;
 import com.mycompany.techtrouble.PageFragments.ReportProblemFragment;
+import javax.swing.JOptionPane;
 
 public class MainScreenTechTrouble extends javax.swing.JFrame {
 
@@ -61,6 +63,23 @@ public MainScreenTechTrouble() {
     initializeNavigation();
 }
     
+    private void logout() {
+
+    int confirm = JOptionPane.showConfirmDialog(
+            this,
+            "Are you sure you want to log out?",
+            "Confirm Logout",
+            JOptionPane.YES_NO_OPTION,
+            JOptionPane.QUESTION_MESSAGE
+    );
+
+    if (confirm == JOptionPane.YES_OPTION) {
+
+        LoginPage login = new LoginPage();
+        login.setVisible(true);
+        this.dispose();
+    }
+}
     // ==========================================
     // SCALE ICONS
     // ==========================================
@@ -191,7 +210,7 @@ public void showPage(String pageName) {
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         logOutPanel3 = new com.mycompany.techtrouble.LogOutPanel();
-        jLabel14 = new javax.swing.JLabel();
+        btn_logout = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
         panel2 = new java.awt.Panel();
 
@@ -326,10 +345,15 @@ public void showPage(String pageName) {
                 .addContainerGap(17, Short.MAX_VALUE))
         );
 
-        jLabel14.setBackground(new java.awt.Color(224, 236, 255));
-        jLabel14.setFont(new java.awt.Font("Yu Gothic UI", 0, 16)); // NOI18N
-        jLabel14.setForeground(new java.awt.Color(127, 134, 145));
-        jLabel14.setText("Logout");
+        btn_logout.setBackground(new java.awt.Color(224, 236, 255));
+        btn_logout.setFont(new java.awt.Font("Yu Gothic UI", 0, 16)); // NOI18N
+        btn_logout.setForeground(new java.awt.Color(127, 134, 145));
+        btn_logout.setText("Logout");
+        btn_logout.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_logoutMouseClicked(evt);
+            }
+        });
 
         jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/logout .png"))); // NOI18N
 
@@ -341,7 +365,7 @@ public void showPage(String pageName) {
                 .addGap(21, 21, 21)
                 .addComponent(jLabel15)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel14)
+                .addComponent(btn_logout)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         logOutPanel3Layout.setVerticalGroup(
@@ -349,7 +373,7 @@ public void showPage(String pageName) {
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, logOutPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(logOutPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(btn_logout, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(logOutPanel3Layout.createSequentialGroup()
                         .addGap(0, 2, Short.MAX_VALUE)
                         .addComponent(jLabel15, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)))
@@ -416,6 +440,12 @@ public void showPage(String pageName) {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btn_logoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_logoutMouseClicked
+        // TODO add your handling code here:
+        
+        logout();
+    }//GEN-LAST:event_btn_logoutMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -443,8 +473,8 @@ public void showPage(String pageName) {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.mycompany.techtrouble.BottomRoundedPanel bottomRoundedPanel1;
+    private javax.swing.JLabel btn_logout;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel15;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
