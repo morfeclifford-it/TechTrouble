@@ -16,6 +16,8 @@ import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminHomeFrag
 import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminComputerPageFragment;
 import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminRecentReportFragment;
 import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminUserManagementFragment;
+import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.AdminMaintenanceHistoryFragment;
+
 import com.mycompany.techtrouble.SideNavigationOptions;
 
 import com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSelectionPage.AdminLab1;
@@ -70,7 +72,6 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     AdminComputerPageFragment computerPage =
             new AdminComputerPageFragment();
 
-    // Connect laboratory navigation
     computerPage.setOnLabClick(page -> showPage(page));
 
     // Main pages
@@ -78,6 +79,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     panel2.add(computerPage, "LABORATORIES");
     panel2.add(new AdminRecentReportFragment(), "REPORT");
     panel2.add(new AdminUserManagementFragment(), "USER MANAGEMENT");
+    panel2.add(new AdminMaintenanceHistoryFragment(), "MAINTENANCE HISTORY");
 
     // Laboratory pages
     panel2.add(new AdminLab1(), "ADMIN_LAB_1");
@@ -92,7 +94,9 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     addNavigationClick(sideNavigationOptions5, jLabel5, "LABORATORIES");
     addNavigationClick(sideNavigationOptions4, jLabel4, "REPORT");
     addNavigationClick(sideNavigationOptions7, jLabel14, "USER MANAGEMENT");
+    addNavigationClick(sideNavigationOptions6, jLabel11, "MAINTENANCE HISTORY");
 
+    // Default page
     showPage("HOME");
     setActivePanel(sideNavigationOptions1);
 }

@@ -116,7 +116,6 @@ public class AdminComputerPageFragment extends javax.swing.JPanel {
         jLabel12 = new javax.swing.JLabel();
         jLabel58 = new javax.swing.JLabel();
         jLabel13 = new javax.swing.JLabel();
-        jLabel29 = new javax.swing.JLabel();
         mainBackgroundPanels1 = new com.mycompany.techtrouble.MainBackgroundPanels();
         jLabel27 = new javax.swing.JLabel();
         totalDevicesPanel1 = new com.mycompany.techtrouble.AdminLaunchPage.TotalDevicesPanel();
@@ -132,7 +131,9 @@ public class AdminComputerPageFragment extends javax.swing.JPanel {
         deviceOverviewPanel11 = new com.mycompany.techtrouble.AdminLaunchPage.DeviceOverviewPanel();
         jLabel50 = new javax.swing.JLabel();
         jLabel51 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
         jLabel28 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
 
         jPanel2.setBackground(new java.awt.Color(224, 236, 255));
 
@@ -293,9 +294,6 @@ public class AdminComputerPageFragment extends javax.swing.JPanel {
                 .addContainerGap(68, Short.MAX_VALUE))
         );
 
-        jLabel29.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
-        jLabel29.setText("Computer Laboratories ");
-
         jLabel27.setFont(new java.awt.Font("Segoe UI Semibold", 0, 18)); // NOI18N
         jLabel27.setText("Device Overview");
 
@@ -454,8 +452,33 @@ public class AdminComputerPageFragment extends javax.swing.JPanel {
                 .addContainerGap(67, Short.MAX_VALUE))
         );
 
+        jPanel1.setBackground(new java.awt.Color(224, 236, 255));
+
         jLabel28.setFont(new java.awt.Font("Gadugi", 0, 24)); // NOI18N
         jLabel28.setText("Manage and monitor registered school computers.");
+
+        jLabel29.setFont(new java.awt.Font("Gadugi", 1, 48)); // NOI18N
+        jLabel29.setText("Computer Laboratories ");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel28)
+                    .addComponent(jLabel29))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addComponent(jLabel29)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 16, Short.MAX_VALUE)
+                .addComponent(jLabel28)
+                .addGap(14, 14, 14))
+        );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -465,33 +488,20 @@ public class AdminComputerPageFragment extends javax.swing.JPanel {
                 .addContainerGap(140, Short.MAX_VALUE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(mainBackgroundPanels5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(mainBackgroundPanels1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(mainBackgroundPanels1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(137, 137, 137))
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(193, 193, 193)
-                .addComponent(jLabel29)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel2Layout.createSequentialGroup()
-                    .addGap(199, 199, 199)
-                    .addComponent(jLabel28)
-                    .addContainerGap(260, Short.MAX_VALUE)))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(50, 50, 50)
-                .addComponent(jLabel29)
-                .addGap(73, 73, 73)
-                .addComponent(mainBackgroundPanels1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(49, 49, 49)
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
+                .addComponent(mainBackgroundPanels1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(27, 27, 27)
                 .addComponent(mainBackgroundPanels5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(44, Short.MAX_VALUE))
-            .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(jPanel2Layout.createSequentialGroup()
-                    .addGap(130, 130, 130)
-                    .addComponent(jLabel28)
-                    .addContainerGap(1353, Short.MAX_VALUE)))
+                .addContainerGap(29, Short.MAX_VALUE))
         );
 
         jScrollPane2.setViewportView(jPanel2);
@@ -550,6 +560,7 @@ public class AdminComputerPageFragment extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JScrollPane jScrollPane2;
     private com.mycompany.techtrouble.MainBackgroundPanels mainBackgroundPanels1;
