@@ -57,15 +57,14 @@ private void loadReports() {
 
     jPanel2.removeAll();
 
-    // Arrange panels
+     
     jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.Y_AXIS));
 
-    // Get ALL reports with In Progress status
+         
     ArrayList<ReportData> reports =
             DatabaseMethods.getReportsByStatus("In Progress");
 
     
-    // Generate one panel for every report
     for (ReportData report : reports) {
 
         RecentReportTablePanel panel = new RecentReportTablePanel();

@@ -395,4 +395,33 @@ public static ArrayList<ReportData> getReportsByStatus(String status) {
     return reports;
 }
 
+
+public static ArrayList<UserData> getAllUsers() {
+
+    ArrayList<UserData> users = new ArrayList<>();
+
+    String sql = "SELECT username, email FROM users "
+               + "ORDER BY username ASC";
+
+    try (Connection conn = DatabaseConnector.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+
+            UserData user = new UserData(
+                    rs.getString("username"),
+                    rs.getString("email")
+            );
+
+            users.add(user);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return users;
+}
+
 }

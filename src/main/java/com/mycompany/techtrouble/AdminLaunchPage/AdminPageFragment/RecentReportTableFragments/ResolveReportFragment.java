@@ -54,17 +54,16 @@ public class ResolveReportFragment extends javax.swing.JPanel {
     
 private void loadReports() {
 
-    // Clear the existing sample panels
+   
     jPanel2.removeAll();
 
-    // Arrange report panels vertically
     jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.Y_AXIS));
 
-    // Get ALL reports with In Progress status
+    
     ArrayList<ReportData> reports =
             DatabaseMethods.getReportsByStatus("Resolved");
 
-    // Generate one panel for every report
+    
     for (ReportData report : reports) {
 
         RecentReportTablePanel panel = new RecentReportTablePanel();
@@ -106,7 +105,6 @@ private void loadReports() {
         jPanel2.add(javax.swing.Box.createVerticalStrut(10));
     }
 
-    // Refresh the display
     jPanel2.revalidate();
     jPanel2.repaint();
 }

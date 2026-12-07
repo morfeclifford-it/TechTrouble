@@ -13,7 +13,7 @@
                 <exec.vmArgs></exec.vmArgs>
                 <exec.args>${exec.vmArgs} -classpath %classpath ${exec.mainClass} ${exec.appArgs}</exec.args>
                 <exec.appArgs></exec.appArgs>
-                <exec.mainClass>com.mycompany.techtrouble.LoginRegisterPage.LoginPage</exec.mainClass>
+                <exec.mainClass>com.mycompany.techtrouble.AdminLaunchPage.AdminMainScreenTechTrouble</exec.mainClass>
                 <exec.executable>java</exec.executable>
                 <Env.DB_USER>root</Env.DB_USER>
                 <Env.DB_PASSWORD>andrew</Env.DB_PASSWORD>
@@ -33,7 +33,7 @@
                 <exec.vmArgs>-agentlib:jdwp=transport=dt_socket,server=n,address=${jpda.address}</exec.vmArgs>
                 <exec.args>${exec.vmArgs} -classpath %classpath ${exec.mainClass} ${exec.appArgs}</exec.args>
                 <exec.appArgs></exec.appArgs>
-                <exec.mainClass>com.mycompany.techtrouble.LoginRegisterPage.LoginPage</exec.mainClass>
+                <exec.mainClass>com.mycompany.techtrouble.AdminLaunchPage.AdminMainScreenTechTrouble</exec.mainClass>
                 <exec.executable>java</exec.executable>
                 <jpda.listen>true</jpda.listen>
             </properties>
@@ -50,7 +50,7 @@
             <properties>
                 <exec.vmArgs></exec.vmArgs>
                 <exec.args>${exec.vmArgs} -classpath %classpath ${exec.mainClass} ${exec.appArgs}</exec.args>
-                <exec.mainClass>com.mycompany.techtrouble.LoginRegisterPage.LoginPage</exec.mainClass>
+                <exec.mainClass>com.mycompany.techtrouble.AdminLaunchPage.AdminMainScreenTechTrouble</exec.mainClass>
                 <exec.executable>java</exec.executable>
                 <exec.appArgs></exec.appArgs>
             </properties>

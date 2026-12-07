@@ -55,17 +55,13 @@ public class PendingReportsFragment extends javax.swing.JPanel {
 
     private void loadReports() {
 
-    // Clear the existing sample panels
     jPanel2.removeAll();
 
-    // Arrange report panels vertically
     jPanel2.setLayout(new BoxLayout(jPanel2, BoxLayout.Y_AXIS));
 
-    // Get ALL reports with Pending status
     ArrayList<ReportData> reports =
             DatabaseMethods.getReportsByStatus("Pending");
 
-    // Generate one panel for every report
     for (ReportData report : reports) {
 
         RecentReportTablePanel panel = new RecentReportTablePanel();

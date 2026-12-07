@@ -97,7 +97,7 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     panel2.add(new AdminHomeFragment(), "HOME");
     panel2.add(computerPage, "LABORATORIES");
     panel2.add(new AdminRecentReportFragment(email), "REPORT");
-    panel2.add(new AdminUserManagementFragment(), "USER MANAGEMENT");
+    panel2.add(new AdminUserManagementFragment(email), "USER MANAGEMENT");
     panel2.add(new AdminMaintenanceHistoryFragment(), "MAINTENANCE HISTORY");
 
     // Laboratory pages

@@ -4,6 +4,18 @@
  */
 package com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment;
 
+import DatabaseHandler.DatabaseMethods;
+import DatabaseHandler.UserData;
+import com.mycompany.techtrouble.AdminLaunchPage.UserProfileSearch;
+import javax.swing.JOptionPane;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.util.ArrayList;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JLabel;
+
 /**
  *
  * @author Morfe
@@ -13,8 +25,14 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
     /**
      * Creates new form AdminHomeFragment
      */
-    public AdminUserManagementFragment() {
+    
+    private String email;
+    
+    public AdminUserManagementFragment(String email) {
         initComponents();
+        
+        this.email = email;
+        loadUsers();
     }
 
     /**
@@ -32,18 +50,18 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
         jLabel31 = new javax.swing.JLabel();
         userManagementSearchPanel1 = new com.mycompany.techtrouble.AdminLaunchPage.UserManagementSearchPanel();
         jLabel1 = new javax.swing.JLabel();
-        searchTextField2 = new com.mycompany.techtrouble.AdminLaunchPage.SearchTextField();
+        txt_search = new com.mycompany.techtrouble.AdminLaunchPage.SearchTextField();
         addPanel2 = new com.mycompany.techtrouble.AdminLaunchPage.AddPanel();
-        jLabel2 = new javax.swing.JLabel();
+        btn_add = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         jPanel1 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         userManagementSearchPanel3 = new com.mycompany.techtrouble.AdminLaunchPage.UserManagementSearchPanel();
-        jLabel3 = new javax.swing.JLabel();
+        txt_icon = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
+        txt_studEmail = new javax.swing.JLabel();
+        txt_studentname = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jLabel29 = new javax.swing.JLabel();
         jLabel28 = new javax.swing.JLabel();
@@ -57,12 +75,12 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/SearchIcon.png"))); // NOI18N
 
-        searchTextField2.setForeground(new java.awt.Color(224, 236, 255));
-        searchTextField2.setFont(new java.awt.Font("Segoe UI Semibold", 0, 18)); // NOI18N
-        searchTextField2.addActionListener(this::searchTextField2ActionPerformed);
+        txt_search.setForeground(new java.awt.Color(224, 236, 255));
+        txt_search.setFont(new java.awt.Font("Segoe UI Semibold", 0, 18)); // NOI18N
+        txt_search.addActionListener(this::txt_searchActionPerformed);
 
         userManagementSearchPanel1.setLayer(jLabel1, javax.swing.JLayeredPane.DEFAULT_LAYER);
-        userManagementSearchPanel1.setLayer(searchTextField2, javax.swing.JLayeredPane.DEFAULT_LAYER);
+        userManagementSearchPanel1.setLayer(txt_search, javax.swing.JLayeredPane.DEFAULT_LAYER);
 
         javax.swing.GroupLayout userManagementSearchPanel1Layout = new javax.swing.GroupLayout(userManagementSearchPanel1);
         userManagementSearchPanel1.setLayout(userManagementSearchPanel1Layout);
@@ -72,7 +90,7 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
                 .addGap(23, 23, 23)
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
-                .addComponent(searchTextField2, javax.swing.GroupLayout.PREFERRED_SIZE, 566, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txt_search, javax.swing.GroupLayout.PREFERRED_SIZE, 566, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         userManagementSearchPanel1Layout.setVerticalGroup(
@@ -83,11 +101,16 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
                 .addGap(18, 18, 18))
             .addGroup(userManagementSearchPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(searchTextField2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(txt_search, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/AddIcon.png"))); // NOI18N
+        btn_add.setIcon(new javax.swing.ImageIcon(getClass().getResource("/AddIcon.png"))); // NOI18N
+        btn_add.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btn_addMouseClicked(evt);
+            }
+        });
 
         javax.swing.GroupLayout addPanel2Layout = new javax.swing.GroupLayout(addPanel2);
         addPanel2.setLayout(addPanel2Layout);
@@ -95,14 +118,14 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
             addPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(addPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel2)
+                .addComponent(btn_add)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         addPanel2Layout.setVerticalGroup(
             addPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(addPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, 21, Short.MAX_VALUE)
+                .addComponent(btn_add, javax.swing.GroupLayout.DEFAULT_SIZE, 21, Short.MAX_VALUE)
                 .addContainerGap())
         );
 
@@ -113,9 +136,9 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
 
         jPanel3.setBackground(new java.awt.Color(16, 26, 45));
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/UserProfile.png"))); // NOI18N
-        userManagementSearchPanel3.add(jLabel3);
-        jLabel3.setBounds(40, 40, 100, 90);
+        txt_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/UserProfile.png"))); // NOI18N
+        userManagementSearchPanel3.add(txt_icon);
+        txt_icon.setBounds(40, 40, 100, 90);
 
         jPanel4.setBackground(new java.awt.Color(32, 43, 65));
         jPanel4.setMinimumSize(new java.awt.Dimension(4, 175));
@@ -138,17 +161,17 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
         userManagementSearchPanel3.add(jLabel4);
         jLabel4.setBounds(420, 10, 190, 148);
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI Semibold", 1, 20)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(126, 132, 143));
-        jLabel5.setText("email");
-        userManagementSearchPanel3.add(jLabel5);
-        jLabel5.setBounds(210, 80, 320, 40);
+        txt_studEmail.setFont(new java.awt.Font("Segoe UI Semibold", 1, 20)); // NOI18N
+        txt_studEmail.setForeground(new java.awt.Color(126, 132, 143));
+        txt_studEmail.setText("email");
+        userManagementSearchPanel3.add(txt_studEmail);
+        txt_studEmail.setBounds(210, 80, 320, 40);
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI Semibold", 1, 30)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel6.setText("Username");
-        userManagementSearchPanel3.add(jLabel6);
-        jLabel6.setBounds(210, 40, 330, 40);
+        txt_studentname.setFont(new java.awt.Font("Segoe UI Semibold", 1, 30)); // NOI18N
+        txt_studentname.setForeground(new java.awt.Color(224, 236, 255));
+        txt_studentname.setText("Username");
+        userManagementSearchPanel3.add(txt_studentname);
+        txt_studentname.setBounds(210, 40, 330, 40);
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -283,24 +306,129 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void searchTextField2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchTextField2ActionPerformed
+    private void loadUsers() {
+
+    // Remove existing student cards
+    jPanel1.removeAll();
+
+    // Arrange cards vertically
+    jPanel1.setLayout(
+            new BoxLayout(jPanel1, BoxLayout.Y_AXIS)
+    );
+
+    // Retrieve all registered users
+    ArrayList<UserData> users = DatabaseMethods.getAllUsers();
+
+    if (users.isEmpty()) {
+
+        JLabel emptyLabel = new JLabel("No registered students found.");
+
+        emptyLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+        jPanel1.add(emptyLabel);
+
+    } else {
+
+        for (UserData user : users) {
+
+            // Create a new student profile card
+            UserProfileSearch profile = new UserProfileSearch();
+
+            // Set student information
+            profile.setUserDetails(
+                    user.getUsername(),
+                    user.getEmail()
+            );
+
+            profile.setPreferredSize(new Dimension(623, 163));
+            profile.setMaximumSize(new Dimension(623, 163));
+
+            profile.setAlignmentX(Component.CENTER_ALIGNMENT);
+
+            // Add profile to the directory
+            jPanel1.add(profile);
+
+            // Add spacing between profiles
+            jPanel1.add(Box.createVerticalStrut(15));
+        }
+    }
+
+    // Refresh the directory
+    jPanel1.revalidate();
+    jPanel1.repaint();
+}
+    
+    private void txt_searchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_searchActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_searchTextField2ActionPerformed
+    }//GEN-LAST:event_txt_searchActionPerformed
+
+    private void btn_addMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btn_addMouseClicked
+        // TODO add your handling code here:
+    String studentName = JOptionPane.showInputDialog(
+            this,
+            "Enter student name:"
+    );
+
+    if (studentName == null || studentName.trim().isEmpty()) {
+        return;
+    }
+
+    String studentEmail = JOptionPane.showInputDialog(
+            this,
+            "Enter student email:"
+    );
+
+    if (studentEmail == null || studentEmail.trim().isEmpty()) {
+        return;
+    }
+
+    String studentPassword = JOptionPane.showInputDialog(
+            this,
+            "Enter student password:"
+    );
+
+    if (studentPassword == null || studentPassword.isEmpty()) {
+        return;
+    }
+
+    boolean registered = DatabaseMethods.registerUser(
+            studentName.trim(),
+            studentEmail.trim(),
+            studentPassword
+    );
+
+    if (registered) {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Student successfully registered!"
+        );
+
+        // Automatically refresh student directory
+        loadUsers();
+
+    } else {
+
+        JOptionPane.showMessageDialog(
+                this,
+                "Failed to register student. Please check if the email is already registered.",
+                "Registration Failed",
+                JOptionPane.ERROR_MESSAGE
+        );
+    }
+    }//GEN-LAST:event_btn_addMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private com.mycompany.techtrouble.AdminLaunchPage.AddPanel addPanel2;
     private com.mycompany.techtrouble.AdminLaunchPage.AdminUserManagementMainBG adminUserManagementMainBG1;
+    private javax.swing.JLabel btn_add;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel28;
     private javax.swing.JLabel jLabel29;
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel30;
     private javax.swing.JLabel jLabel31;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
@@ -308,7 +436,10 @@ public class AdminUserManagementFragment extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private com.mycompany.techtrouble.AdminLaunchPage.SearchTextField searchTextField2;
+    private javax.swing.JLabel txt_icon;
+    private com.mycompany.techtrouble.AdminLaunchPage.SearchTextField txt_search;
+    private javax.swing.JLabel txt_studEmail;
+    private javax.swing.JLabel txt_studentname;
     private com.mycompany.techtrouble.AdminLaunchPage.UserManagementSearchPanel userManagementSearchPanel1;
     private com.mycompany.techtrouble.AdminLaunchPage.UserManagementSearchPanel userManagementSearchPanel3;
     // End of variables declaration//GEN-END:variables

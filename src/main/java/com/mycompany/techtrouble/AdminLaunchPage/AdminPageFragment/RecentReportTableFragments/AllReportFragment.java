@@ -54,7 +54,6 @@ private void loadReports() {
             new BoxLayout(jPanel4, BoxLayout.Y_AXIS)
     );
 
-    // Retrieve every report, regardless of status
     ArrayList<ReportData> reports =
             DatabaseMethods.getAllReports();
 

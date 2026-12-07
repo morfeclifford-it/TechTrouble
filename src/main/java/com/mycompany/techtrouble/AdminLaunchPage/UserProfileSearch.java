@@ -18,7 +18,12 @@ public class UserProfileSearch extends JPanel {
     public UserProfileSearch() {
         initComponents();
     }
+public void setUserDetails(String username, String email) {
 
+    txt_studentName.setText(username);
+    txt_studentEmail.setText(email);
+
+}
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -30,11 +35,11 @@ public class UserProfileSearch extends JPanel {
 
         userManagementSearchPanel1 = new com.mycompany.techtrouble.AdminLaunchPage.UserManagementSearchPanel();
         userManagementSearchPanel3 = new com.mycompany.techtrouble.AdminLaunchPage.UserManagementSearchPanel();
-        jLabel3 = new javax.swing.JLabel();
+        txt_icon = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
+        txt_studentEmail = new javax.swing.JLabel();
+        txt_studentName = new javax.swing.JLabel();
 
         javax.swing.GroupLayout userManagementSearchPanel1Layout = new javax.swing.GroupLayout(userManagementSearchPanel1);
         userManagementSearchPanel1.setLayout(userManagementSearchPanel1Layout);
@@ -47,9 +52,9 @@ public class UserProfileSearch extends JPanel {
             .addGap(0, 100, Short.MAX_VALUE)
         );
 
-        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/UserProfile.png"))); // NOI18N
-        userManagementSearchPanel3.add(jLabel3);
-        jLabel3.setBounds(40, 40, 100, 90);
+        txt_icon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/UserProfile.png"))); // NOI18N
+        userManagementSearchPanel3.add(txt_icon);
+        txt_icon.setBounds(40, 40, 100, 90);
 
         jPanel4.setBackground(new java.awt.Color(32, 43, 65));
         jPanel4.setMinimumSize(new java.awt.Dimension(4, 175));
@@ -72,17 +77,17 @@ public class UserProfileSearch extends JPanel {
         userManagementSearchPanel3.add(jLabel4);
         jLabel4.setBounds(420, 10, 190, 148);
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI Semibold", 1, 20)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(126, 132, 143));
-        jLabel5.setText("email");
-        userManagementSearchPanel3.add(jLabel5);
-        jLabel5.setBounds(210, 80, 320, 40);
+        txt_studentEmail.setFont(new java.awt.Font("Segoe UI Semibold", 1, 20)); // NOI18N
+        txt_studentEmail.setForeground(new java.awt.Color(126, 132, 143));
+        txt_studentEmail.setText("email");
+        userManagementSearchPanel3.add(txt_studentEmail);
+        txt_studentEmail.setBounds(210, 80, 320, 40);
 
-        jLabel6.setFont(new java.awt.Font("Segoe UI Semibold", 1, 30)); // NOI18N
-        jLabel6.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel6.setText("Username");
-        userManagementSearchPanel3.add(jLabel6);
-        jLabel6.setBounds(210, 40, 330, 40);
+        txt_studentName.setFont(new java.awt.Font("Segoe UI Semibold", 1, 30)); // NOI18N
+        txt_studentName.setForeground(new java.awt.Color(224, 236, 255));
+        txt_studentName.setText("Username");
+        userManagementSearchPanel3.add(txt_studentName);
+        txt_studentName.setBounds(210, 40, 330, 40);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -98,11 +103,11 @@ public class UserProfileSearch extends JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JLabel txt_icon;
+    private javax.swing.JLabel txt_studentEmail;
+    private javax.swing.JLabel txt_studentName;
     private com.mycompany.techtrouble.AdminLaunchPage.UserManagementSearchPanel userManagementSearchPanel1;
     private com.mycompany.techtrouble.AdminLaunchPage.UserManagementSearchPanel userManagementSearchPanel3;
     // End of variables declaration//GEN-END:variables
