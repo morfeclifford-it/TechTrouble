@@ -8,15 +8,18 @@ public class ReportData {
     private String compNum;
     private String status;
     private String dateReported;
+    private String probDesc;
 
     public ReportData(int reportId, String studentName,
-                  String location, String compNum, String dateReported, String status) {
+                  String compNum, String location, String dateReported, String status, String probDesc) {
+        
         this.reportId = reportId;
         this.studentName = studentName;
+        this.compNum = compNum;
         this.location = location;
         this.dateReported = dateReported;
-        this.compNum = compNum;
         this.status = status;
+        this.probDesc = probDesc;
     }
 
     public int getReportId() {
@@ -35,9 +38,14 @@ public class ReportData {
         return compNum;
     }
     
+    public String getProbDesc() {
+        return probDesc;
+    }
+    
     public String getDateReported() {
         return dateReported;
     }
+    
     public String getStatus() {
         return status;
     }

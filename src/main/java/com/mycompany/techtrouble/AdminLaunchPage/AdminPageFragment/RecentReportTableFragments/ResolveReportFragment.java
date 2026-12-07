@@ -13,11 +13,14 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
 /**
  *
  * @author Morfe
@@ -39,6 +42,16 @@ public class ResolveReportFragment extends javax.swing.JPanel {
         loadReports();
     }
     
+        private void displayReports(ReportData report) {
+        JOptionPane.showMessageDialog(this, 
+                "\nReport ID = " + report.getReportId()
+                + "\nStudent Name = " + report.getStudentName()
+                + "\nDate Reported = " + report.getDateReported()
+                + "\nProblem Description = " + report.getProbDesc()
+                + "\nLocation (lab - pc) = " + report.getLocation() + " - " + report.getCompNum()
+        );
+    }
+    
 private void loadReports() {
 
     // Clear the existing sample panels
@@ -55,7 +68,12 @@ private void loadReports() {
     for (ReportData report : reports) {
 
         RecentReportTablePanel panel = new RecentReportTablePanel();
-
+        panel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                displayReports(report);
+            }
+        });
         panel.setLayout(new GridLayout(1, 5, 10, 0));
 
         panel.setPreferredSize(new Dimension(850, 65));
@@ -68,13 +86,13 @@ private void loadReports() {
                 report.getStudentName()));
 
         panel.add(createReportLabel(
+                report.getCompNum()));
+        
+        panel.add(createReportLabel(
                 report.getLocation()));
         
         panel.add(createReportLabel(
                 report.getDateReported()));
-        
-        panel.add(createReportLabel(
-                report.getCompNum()));
         
         panel.add(createReportLabel(
                 report.getStatus()));

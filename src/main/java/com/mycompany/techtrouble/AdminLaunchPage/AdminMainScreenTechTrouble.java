@@ -169,7 +169,8 @@ public class AdminMainScreenTechTrouble extends javax.swing.JFrame {
     // DISPLAY SELECTED FRAGMENT
     // ==========================================
 
-    private void showPage(String pageName) {
+
+    public void showPage(String pageName) {
 
         cardLayout.show(panel2, pageName);
 

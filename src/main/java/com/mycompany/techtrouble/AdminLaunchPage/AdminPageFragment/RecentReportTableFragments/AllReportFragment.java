@@ -12,11 +12,14 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import javax.swing.BoxLayout;
 import javax.swing.JLabel;
 import javax.swing.SwingConstants;
 import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -24,9 +27,6 @@ import javax.swing.BorderFactory;
  */
 public class AllReportFragment extends javax.swing.JPanel {
 
-    /**
-     * Creates new form AllReportFragment
-     */
     private String email;
     public AllReportFragment(String email) {
         initComponents();
@@ -34,6 +34,16 @@ public class AllReportFragment extends javax.swing.JPanel {
         this.email = email;
         
         loadReports();
+    }
+    
+    private void displayReports(ReportData report) {
+        JOptionPane.showMessageDialog(this, 
+                "\nReport ID = " + report.getReportId()
+                + "\nStudent Name = " + report.getStudentName()
+                + "\nDate Reported = " + report.getDateReported()
+                + "\nProblem Description = " + report.getProbDesc()
+                + "\nLocation (lab - pc) = " + report.getLocation() + " - " + report.getCompNum()
+        );
     }
 
 private void loadReports() {
@@ -50,9 +60,14 @@ private void loadReports() {
 
     for (ReportData report : reports) {
 
-        RecentReportTablePanel panel =
-                new RecentReportTablePanel();
-
+        RecentReportTablePanel panel = new RecentReportTablePanel();
+        
+        panel.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                displayReports(report);
+            }
+        });
         panel.setLayout(new GridLayout(1, 5, 10, 0));
 
         panel.setPreferredSize(new Dimension(850, 65));
@@ -61,11 +76,14 @@ private void loadReports() {
         );
 
         panel.add(createReportLabel(
-                String.format("TT-%03d", report.getReportId())));
+                String.format("RI-%03d", report.getReportId())));
 
         panel.add(createReportLabel(
                 report.getStudentName()));
 
+        panel.add(createReportLabel(
+                report.getCompNum()));
+        
         panel.add(createReportLabel(
                 report.getLocation()));
         
@@ -73,10 +91,8 @@ private void loadReports() {
                 report.getDateReported()));
         
         panel.add(createReportLabel(
-                report.getCompNum()));
-        
-        panel.add(createReportLabel(
                 report.getStatus()));
+        
 
         panel.setBorder(
                 BorderFactory.createEmptyBorder(5, 10, 5, 10)

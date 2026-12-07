@@ -246,7 +246,7 @@ public static ArrayList<ReportData> getRecentReports() {
 
     ArrayList<ReportData> reports = new ArrayList<>();
 
-    String sql = "SELECT report_id, student_name, computer_number, location, date_reported, status "
+    String sql = "SELECT report_id, student_name, date_reported, location, computer_number, problem_description, status "
                + "FROM reports "
                + "ORDER BY report_id DESC "
                + "LIMIT 3";
@@ -258,12 +258,48 @@ public static ArrayList<ReportData> getRecentReports() {
         while (rs.next()) {
 
             ReportData report = new ReportData(
-                rs.getInt("report_id"),
-                rs.getString("student_name"),
-                rs.getString("computer_number"),
-                rs.getString("location"),
-                rs.getString("date_reported"),
-                rs.getString("status")
+                    rs.getInt("report_id"),
+                    rs.getString("student_name"),
+                    rs.getString("computer_number"),
+                    rs.getString("location"),
+                    rs.getString("date_reported"),
+                    rs.getString("status"),
+                    rs.getString("problem_description")
+            );
+
+            reports.add(report);
+        }
+
+    } catch (SQLException e) {
+        e.printStackTrace();
+    }
+
+    return reports;
+}
+
+public static ArrayList<ReportData> getProblemDesc() {
+
+    ArrayList<ReportData> reports = new ArrayList<>();
+
+    String sql = "SELECT report_id, student_name, date_reported, problem_description, location, "
+               + "computer_number, status "
+               + "FROM reports "
+               + "ORDER BY report_id DESC";
+
+    try (Connection conn = DatabaseConnector.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql);
+         ResultSet rs = stmt.executeQuery()) {
+
+        while (rs.next()) {
+
+            ReportData report = new ReportData(
+                    rs.getInt("report_id"),
+                    rs.getString("student_name"),
+                    rs.getString("location"),
+                    rs.getString("date_reported"),
+                    rs.getString("computer_number"),
+                    rs.getString("status"),
+                    rs.getString("problem_description")
             );
 
             reports.add(report);
@@ -281,7 +317,7 @@ public static ArrayList<ReportData> getAllReports() {
     ArrayList<ReportData> reports = new ArrayList<>();
 
     String sql = "SELECT report_id, student_name, location, "
-               + "computer_number, date_reported, status "
+               + "computer_number, problem_description, date_reported, status "
                + "FROM reports "
                + "ORDER BY report_id DESC";
 
@@ -294,10 +330,11 @@ public static ArrayList<ReportData> getAllReports() {
             ReportData report = new ReportData(
                     rs.getInt("report_id"),
                     rs.getString("student_name"),
+                    rs.getString("computer_number"),
                     rs.getString("location"),
                     rs.getString("date_reported"),
-                    rs.getString("computer_number"),
-                    rs.getString("status")
+                    rs.getString("status"),
+                    rs.getString("problem_description")
             );
 
             reports.add(report);
@@ -318,7 +355,7 @@ public static ArrayList<ReportData> getReportsByStatus(String status) {
             || status.equalsIgnoreCase("ALL");
 
     String sql = "SELECT report_id, student_name, location, "
-               + "computer_number, date_reported, status FROM reports";
+               + "computer_number, problem_description, date_reported, status FROM reports";
 
     if (!getAll) {
         sql += " WHERE LOWER(TRIM(status)) = LOWER(TRIM(?))";
@@ -340,10 +377,11 @@ public static ArrayList<ReportData> getReportsByStatus(String status) {
                 ReportData report = new ReportData(
                     rs.getInt("report_id"),
                     rs.getString("student_name"),
+                    rs.getString("computer_number"),
                     rs.getString("location"),
                     rs.getString("date_reported"),
-                    rs.getString("computer_number"),
-                    rs.getString("status")
+                    rs.getString("status"),
+                    rs.getString("problem_description")
                 );
 
                 reports.add(report);
