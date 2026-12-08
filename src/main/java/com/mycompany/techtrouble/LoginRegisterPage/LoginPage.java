@@ -50,7 +50,7 @@ public class LoginPage extends javax.swing.JFrame {
         roundedFieldPanel1 = new com.mycompany.techtrouble.RoundedFieldPanel();
         txtfield_email = new com.mycompany.techtrouble.RoundedTextField();
         roundedFieldPanel2 = new com.mycompany.techtrouble.RoundedFieldPanel();
-        txtfield_password = new com.mycompany.techtrouble.RoundedTextField();
+        txtfield_password = new com.mycompany.techtrouble.RoundedPasswordField();
         no_account = new javax.swing.JLabel();
         customCheckBox1 = new com.mycompany.techtrouble.CustomCheckBox();
         btn_admin = new com.mycompany.techtrouble.RoundedButtonAdmin();
@@ -97,9 +97,6 @@ public class LoginPage extends javax.swing.JFrame {
         roundedFieldPanel2.setBackground(new java.awt.Color(217, 217, 217));
 
         txtfield_password.setBackground(new java.awt.Color(217, 217, 217));
-        txtfield_password.setForeground(new java.awt.Color(11, 11, 11));
-        txtfield_password.setFont(new java.awt.Font("Gadugi", 0, 14)); // NOI18N
-        txtfield_password.addActionListener(this::txtfield_passwordActionPerformed);
 
         javax.swing.GroupLayout roundedFieldPanel2Layout = new javax.swing.GroupLayout(roundedFieldPanel2);
         roundedFieldPanel2.setLayout(roundedFieldPanel2Layout);
@@ -114,8 +111,8 @@ public class LoginPage extends javax.swing.JFrame {
             roundedFieldPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(roundedFieldPanel2Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtfield_password, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addComponent(txtfield_password, javax.swing.GroupLayout.DEFAULT_SIZE, 45, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         no_account.setFont(new java.awt.Font("Gadugi", 0, 12)); // NOI18N
@@ -231,10 +228,6 @@ public class LoginPage extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtfield_passwordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtfield_passwordActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_txtfield_passwordActionPerformed
-
     private void customCheckBox1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customCheckBox1ActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_customCheckBox1ActionPerformed
@@ -331,6 +324,6 @@ public class LoginPage extends javax.swing.JFrame {
     private com.mycompany.techtrouble.RoundedFieldPanel roundedFieldPanel1;
     private com.mycompany.techtrouble.RoundedFieldPanel roundedFieldPanel2;
     private com.mycompany.techtrouble.RoundedTextField txtfield_email;
-    private com.mycompany.techtrouble.RoundedTextField txtfield_password;
+    private com.mycompany.techtrouble.RoundedPasswordField txtfield_password;
     // End of variables declaration//GEN-END:variables
 }

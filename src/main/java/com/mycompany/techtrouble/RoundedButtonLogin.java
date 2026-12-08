@@ -13,7 +13,7 @@ import javax.swing.border.EmptyBorder;
 public class RoundedButtonLogin extends JButton {
 
     private Color normalColor = new Color(0xF0BD4F);
-    private Color hoverColor = new Color(0x6796EE);
+    private Color hoverColor = new Color(0xFFDB8D);
 
     private Color currentColor = normalColor;
     private Color targetColor = normalColor;
