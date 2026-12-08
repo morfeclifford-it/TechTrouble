@@ -9,23 +9,17 @@ package com.mycompany.techtrouble.AdminLaunchPage;
  * @author Morfe
  */
 import java.awt.*;
-import java.awt.event.*;
 import javax.swing.*;
 import javax.swing.plaf.basic.BasicComboBoxUI;
 import javax.swing.border.EmptyBorder;
 
 public class DropDownStatus extends JComboBox<String> {
 
-       private int radius = 15;
+    private int radius = 15;
 
-    private final Color backgroundColor =
-            Color.decode("#134294");
-
-    private final Color hoverColor =
-            Color.decode("#233F71");
-
-    private final Color textColor =
-            Color.WHITE;
+    private final Color backgroundColor = Color.decode("#134294");
+    private final Color hoverColor = Color.decode("#F0BD4F");
+    private final Color textColor = Color.WHITE;
 
     // Required no-argument constructor for NetBeans Palette
     public DropDownStatus() {
@@ -45,11 +39,7 @@ public class DropDownStatus extends JComboBox<String> {
         setFont(new Font("Gadugi", Font.PLAIN, 14));
         setForeground(textColor);
         setBackground(backgroundColor);
-
-        // Remove default white border
         setBorder(null);
-       
-
         setMaximumRowCount(5);
 
         setUI(new BasicComboBoxUI() {
@@ -57,7 +47,6 @@ public class DropDownStatus extends JComboBox<String> {
             @Override
             protected void installDefaults() {
                 super.installDefaults();
-
                 comboBox.setBorder(null);
                 comboBox.setOpaque(false);
             }
@@ -68,12 +57,9 @@ public class DropDownStatus extends JComboBox<String> {
                 JButton button = new JButton();
 
                 java.net.URL imageURL =
-                        getClass().getResource(
-                                "/DropDownIcon.png"
-                        );
+                        getClass().getResource("/DropDownIcon.png");
 
                 if (imageURL != null) {
-
                     ImageIcon icon = new ImageIcon(imageURL);
 
                     Image scaledImage = icon.getImage()
@@ -91,7 +77,12 @@ public class DropDownStatus extends JComboBox<String> {
                 }
 
                 button.setBackground(backgroundColor);
-                button.setBorder(null);
+
+                // Right-side padding for the icon
+                button.setBorder(
+                        new EmptyBorder(0, 0, 0, 10)
+                );
+
                 button.setBorderPainted(false);
                 button.setFocusPainted(false);
                 button.setContentAreaFilled(false);
@@ -130,24 +121,24 @@ public class DropDownStatus extends JComboBox<String> {
                         );
 
                 label.setOpaque(true);
-                label.setFont(
-                        new Font("Gadugi", Font.PLAIN, 14)
-                );
+                label.setFont(new Font("Gadugi", Font.PLAIN, 14));
 
                 label.setBorder(
                         new EmptyBorder(8, 12, 8, 12)
                 );
 
-                label.setBackground(
-                        isSelected ? hoverColor : backgroundColor
-                );
-
-                label.setForeground(textColor);
+                if (isSelected) {
+                    label.setBackground(hoverColor);
+                    label.setForeground(Color.BLACK);
+                } else {
+                    label.setBackground(backgroundColor);
+                    label.setForeground(textColor);
+                }
 
                 return label;
             }
         });
-    }
+    } // Correctly closes the constructor
 
     @Override
     protected void paintComponent(Graphics g) {

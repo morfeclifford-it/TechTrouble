@@ -8,37 +8,97 @@ package com.mycompany.techtrouble.AdminLaunchPage.AdminPageFragment.ComputerSele
  *
  * @author Morfe
  */
+
 import java.awt.*;
 import java.awt.event.*;
 
-
 public class ComputerDetailsPage extends javax.swing.JPanel {
 
-    /**
-     * Creates new form AdminLab1
-     */
-     public ComputerDetailsPage() {
+    private static final String CARD_NAME = "COMPUTER_DETAILS";
+
+    private String previousPage = "LABORATORIES";
+
+    public ComputerDetailsPage() {
         initComponents();
         addBackNavigationAction();
-      makeScrollPaneResponsive();
+        makeScrollPaneResponsive();
     }
-     private void makeScrollPaneResponsive() {
-    jScrollPane1.setMinimumSize(new Dimension(0, 0));
-    jScrollPane1.setPreferredSize(null);
-    jScrollPane1.setMaximumSize(new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE));
-}
 
-    /*
-     * Makes the BackNavigation panel and its child components clickable.
-     * This is needed because Swing mouse events do not automatically
-     * bubble from child components to their parent panel.
-     */
+    private void makeScrollPaneResponsive() {
+        jScrollPane1.setMinimumSize(new Dimension(0, 0));
+        jScrollPane1.setPreferredSize(null);
+        jScrollPane1.setMaximumSize(
+                new Dimension(Integer.MAX_VALUE, Integer.MAX_VALUE)
+        );
+        jScrollPane1.getVerticalScrollBar().setUnitIncrement(16);
+    }
+
+    // Updates the computer number and laboratory name.
+    public void setComputerInfo(
+            String laboratoryName,
+            int computerNumber,
+            String previousPage) {
+
+        jLabel3.setText("Computer " + computerNumber);
+        jLabel4.setText(laboratoryName);
+        this.previousPage = previousPage;
+
+        // Start at the top every time a computer is opened.
+        jScrollPane1.getVerticalScrollBar().setValue(0);
+
+        revalidate();
+        repaint();
+    }
+
+    // Opens the details page for the selected computer.
+    public static void openDetails(
+            Component source,
+            String laboratory,
+            int computerNumber,
+            String returnPage) {
+
+        Container parent = source.getParent();
+
+        while (parent != null
+                && !(parent.getLayout() instanceof CardLayout)) {
+            parent = parent.getParent();
+        }
+
+        if (parent == null) {
+            System.out.println("CardLayout container was not found.");
+            return;
+        }
+
+        ComputerDetailsPage detailsPage = null;
+
+        for (Component component : parent.getComponents()) {
+            if (component instanceof ComputerDetailsPage) {
+                detailsPage = (ComputerDetailsPage) component;
+                break;
+            }
+        }
+
+        // Add the page if it has not been added yet.
+        if (detailsPage == null) {
+            detailsPage = new ComputerDetailsPage();
+            parent.add(detailsPage, CARD_NAME);
+        }
+
+        detailsPage.setComputerInfo(laboratory, computerNumber, returnPage);
+
+        CardLayout layout = (CardLayout) parent.getLayout();
+        layout.show(parent, CARD_NAME);
+
+        parent.revalidate();
+        parent.repaint();
+    }
+
     private void addBackNavigationAction() {
-        java.awt.event.MouseAdapter backAction =
-                new java.awt.event.MouseAdapter() {
+
+        MouseAdapter backAction = new MouseAdapter() {
             @Override
-            public void mouseClicked(java.awt.event.MouseEvent e) {
-                goBackToSelection();
+            public void mouseClicked(MouseEvent e) {
+                goBackToPreviousPage();
             }
         };
 
@@ -46,37 +106,28 @@ public class ComputerDetailsPage extends javax.swing.JPanel {
     }
 
     private void addClickListenerRecursively(
-            java.awt.Component component,
-            java.awt.event.MouseAdapter listener) {
+            Component component,
+            MouseAdapter listener) {
 
-        component.setCursor(
-                new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        component.setCursor(new Cursor(Cursor.HAND_CURSOR));
         component.addMouseListener(listener);
 
-        if (component instanceof java.awt.Container) {
-            java.awt.Component[] children =
-                    ((java.awt.Container) component).getComponents();
-
-            for (java.awt.Component child : children) {
+        if (component instanceof Container) {
+            for (Component child : ((Container) component).getComponents()) {
                 addClickListenerRecursively(child, listener);
             }
         }
     }
 
-    /*
-     * Returns to the laboratory selection page in the CardLayout.
-     * The name "LABORATORIES" must match the key used when the
-     * AdminComputerPageFragment is added to the main CardLayout.
-     */
-    private void goBackToSelection() {
-        java.awt.Container parent = getParent();
+    private void goBackToPreviousPage() {
+
+        Container parent = getParent();
 
         while (parent != null) {
-            if (parent.getLayout() instanceof java.awt.CardLayout) {
-                java.awt.CardLayout cardLayout =
-                        (java.awt.CardLayout) parent.getLayout();
 
-                cardLayout.show(parent, "LABORATORIES");
+            if (parent.getLayout() instanceof CardLayout) {
+                CardLayout layout = (CardLayout) parent.getLayout();
+                layout.show(parent, previousPage);
                 parent.revalidate();
                 parent.repaint();
                 return;
@@ -85,9 +136,9 @@ public class ComputerDetailsPage extends javax.swing.JPanel {
             parent = parent.getParent();
         }
 
-        System.err.println(
-                "Back navigation failed: CardLayout parent was not found.");
+        System.err.println("Back navigation failed: CardLayout was not found.");
     }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -168,11 +219,13 @@ public class ComputerDetailsPage extends javax.swing.JPanel {
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ComputerImage.png"))); // NOI18N
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI Semibold", 0, 21)); // NOI18N
-        jLabel3.setText("Computer #");
+        jLabel3.setFont(new java.awt.Font("Segoe UI Semibold", 0, 28)); // NOI18N
+        jLabel3.setText("Computer ");
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI Semibold", 0, 12)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Segoe UI Semibold", 0, 16)); // NOI18N
         jLabel4.setText("Laboratory");
+
+        dropDownStatus2.addActionListener(this::dropDownStatus2ActionPerformed);
 
         javax.swing.GroupLayout computerPagePanel3Layout = new javax.swing.GroupLayout(computerPagePanel3);
         computerPagePanel3.setLayout(computerPagePanel3Layout);
@@ -186,8 +239,8 @@ public class ComputerDetailsPage extends javax.swing.JPanel {
                     .addComponent(jLabel4)
                     .addComponent(jLabel3))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(dropDownStatus2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(59, 59, 59))
+                .addComponent(dropDownStatus2, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(45, 45, 45))
         );
         computerPagePanel3Layout.setVerticalGroup(
             computerPagePanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -197,12 +250,14 @@ public class ComputerDetailsPage extends javax.swing.JPanel {
                         .addGap(32, 32, 32)
                         .addGroup(computerPagePanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(computerPagePanel3Layout.createSequentialGroup()
+                                .addGap(7, 7, 7)
+                                .addComponent(jLabel1))
+                            .addGroup(computerPagePanel3Layout.createSequentialGroup()
                                 .addComponent(jLabel3)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jLabel4))
-                            .addComponent(jLabel1)))
+                                .addComponent(jLabel4))))
                     .addGroup(computerPagePanel3Layout.createSequentialGroup()
-                        .addGap(45, 45, 45)
+                        .addGap(48, 48, 48)
                         .addComponent(dropDownStatus2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(41, Short.MAX_VALUE))
         );
@@ -546,6 +601,10 @@ public class ComputerDetailsPage extends javax.swing.JPanel {
             .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 867, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void dropDownStatus2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_dropDownStatus2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_dropDownStatus2ActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
