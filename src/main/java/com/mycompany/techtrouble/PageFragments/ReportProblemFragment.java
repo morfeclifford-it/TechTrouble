@@ -43,6 +43,14 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jScrollPane2 = new javax.swing.JScrollPane();
         jPanel2 = new javax.swing.JPanel();
+        jPanel5 = new javax.swing.JPanel();
+        jPanel1 = new javax.swing.JPanel();
+        computerPagePanel6 = new com.mycompany.techtrouble.ComputerPagePanel();
+        jLabel35 = new javax.swing.JLabel();
+        jLabel36 = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
         computerPagePanel2 = new com.mycompany.techtrouble.ComputerPagePanel();
         txtfield_date = new com.mycompany.techtrouble.ReportTextField();
         txtfield_location = new com.mycompany.techtrouble.ReportTextField();
@@ -58,11 +66,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
         txtfield_desc = new com.mycompany.techtrouble.ReportTextArea();
         txtfield_comNum = new com.mycompany.techtrouble.ReportTextField();
         txtfield_studName = new com.mycompany.techtrouble.ReportTextField();
-        computerPagePanel6 = new com.mycompany.techtrouble.ComputerPagePanel();
-        jLabel35 = new javax.swing.JLabel();
-        jLabel36 = new javax.swing.JLabel();
-        jLabel1 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
         computerInformationPanel3 = new com.mycompany.techtrouble.ComputerInformationPanel();
         jLabel50 = new javax.swing.JLabel();
         jLabel51 = new javax.swing.JLabel();
@@ -85,6 +89,66 @@ public class ReportProblemFragment extends javax.swing.JPanel {
         jLabel68 = new javax.swing.JLabel();
 
         jPanel2.setBackground(new java.awt.Color(224, 236, 255));
+
+        jPanel5.setBackground(new java.awt.Color(224, 236, 255));
+
+        jPanel1.setBackground(new java.awt.Color(224, 236, 255));
+
+        jLabel35.setFont(new java.awt.Font("Segoe UI Semibold", 1, 24)); // NOI18N
+        jLabel35.setText("Report A Problem ");
+
+        jLabel36.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ReportIcon.png"))); // NOI18N
+
+        javax.swing.GroupLayout computerPagePanel6Layout = new javax.swing.GroupLayout(computerPagePanel6);
+        computerPagePanel6.setLayout(computerPagePanel6Layout);
+        computerPagePanel6Layout.setHorizontalGroup(
+            computerPagePanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(computerPagePanel6Layout.createSequentialGroup()
+                .addGap(66, 66, 66)
+                .addComponent(jLabel36)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabel35)
+                .addContainerGap(93, Short.MAX_VALUE))
+        );
+        computerPagePanel6Layout.setVerticalGroup(
+            computerPagePanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(computerPagePanel6Layout.createSequentialGroup()
+                .addGroup(computerPagePanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(computerPagePanel6Layout.createSequentialGroup()
+                        .addGap(75, 75, 75)
+                        .addComponent(jLabel35))
+                    .addGroup(computerPagePanel6Layout.createSequentialGroup()
+                        .addGap(53, 53, 53)
+                        .addComponent(jLabel36)))
+                .addContainerGap(53, Short.MAX_VALUE))
+        );
+
+        jPanel3.setBackground(new java.awt.Color(224, 236, 255));
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 20)); // NOI18N
+        jLabel1.setText("Report Detail");
+
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/MyReportsIcon.png"))); // NOI18N
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel9)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel1)
+                .addContainerGap(319, Short.MAX_VALUE))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addGap(0, 8, Short.MAX_VALUE)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1)
+                    .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
 
         txtfield_date.addActionListener(this::txtfield_dateActionPerformed);
 
@@ -200,39 +264,39 @@ public class ReportProblemFragment extends javax.swing.JPanel {
                 .addGap(45, 45, 45))
         );
 
-        jLabel35.setFont(new java.awt.Font("Segoe UI Semibold", 1, 24)); // NOI18N
-        jLabel35.setText("Report A Problem ");
-
-        jLabel36.setIcon(new javax.swing.ImageIcon(getClass().getResource("/ReportIcon.png"))); // NOI18N
-
-        javax.swing.GroupLayout computerPagePanel6Layout = new javax.swing.GroupLayout(computerPagePanel6);
-        computerPagePanel6.setLayout(computerPagePanel6Layout);
-        computerPagePanel6Layout.setHorizontalGroup(
-            computerPagePanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(computerPagePanel6Layout.createSequentialGroup()
-                .addGap(66, 66, 66)
-                .addComponent(jLabel36)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabel35)
-                .addContainerGap(93, Short.MAX_VALUE))
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(computerPagePanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(20, 20, 20)
+                                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addGap(0, 0, Short.MAX_VALUE)
+                        .addComponent(computerPagePanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap())
         );
-        computerPagePanel6Layout.setVerticalGroup(
-            computerPagePanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(computerPagePanel6Layout.createSequentialGroup()
-                .addGroup(computerPagePanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(computerPagePanel6Layout.createSequentialGroup()
-                        .addGap(75, 75, 75)
-                        .addComponent(jLabel35))
-                    .addGroup(computerPagePanel6Layout.createSequentialGroup()
-                        .addGap(53, 53, 53)
-                        .addComponent(jLabel36)))
-                .addContainerGap(53, Short.MAX_VALUE))
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(20, 20, 20)
+                .addComponent(computerPagePanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(computerPagePanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI Semibold", 1, 20)); // NOI18N
-        jLabel1.setText("Report Detail");
-
-        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/MyReportsIcon.png"))); // NOI18N
+        jPanel4.setBackground(new java.awt.Color(224, 236, 255));
 
         computerInformationPanel3.setMaximumSize(new java.awt.Dimension(32767, 1000));
 
@@ -240,7 +304,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel51.setFont(new java.awt.Font("Segoe UI Symbol", 0, 24)); // NOI18N
         jLabel51.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel51.setText("PC 1 Computer Lab 2");
+        jLabel51.setText("PC 38 Computer Lab 1");
 
         jLabel52.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel52.setForeground(new java.awt.Color(224, 236, 255));
@@ -253,7 +317,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel54.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel54.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel54.setText("<html>NVIDIA GeForce GTX 1050 Ti (4 GB) <br>Intel(R) UHD Graphics 630 (128 MB) </html>");
+        jLabel54.setText("<html>AMD Radeon(TM) Vega 8 <br> Graphics (1010 MB)</html>");
 
         jLabel55.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel55.setForeground(new java.awt.Color(224, 236, 255));
@@ -261,7 +325,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel56.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel56.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel56.setText("Administrator");
+        jLabel56.setText("\tCL1-PC38");
 
         jLabel57.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel57.setForeground(new java.awt.Color(224, 236, 255));
@@ -269,7 +333,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel58.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel58.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel58.setText("32.0 GB (31.8 GB usable) ");
+        jLabel58.setText("16.0 GB (14.9 GB usable) ");
 
         jLabel59.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel59.setForeground(new java.awt.Color(224, 236, 255));
@@ -277,7 +341,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel60.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel60.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel60.setText("<html>Intel(R) Core(TM) i5-8300H <br>CPU @ 2.30GHz (2.30 GHz)</html>");
+        jLabel60.setText("<html>AMD Ryzen 3 3200G <br>with Radeon Vega Graphics (3.60 GHz)</html>");
 
         jLabel61.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel61.setForeground(new java.awt.Color(224, 236, 255));
@@ -285,7 +349,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel62.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel62.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel62.setText("\t209 GB of 1.36 TB used ");
+        jLabel62.setText("238 GB of 477 GB used");
 
         jLabel63.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel63.setForeground(new java.awt.Color(224, 236, 255));
@@ -293,7 +357,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel64.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel64.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel64.setText("<html>3DBC33E4-F217-41A8-BD69-<br>AB50C015B8C9 </html>");
+        jLabel64.setText("<html>AC9161BB-653A-4728-<br>BECE-8A2B311DE104</html>");
 
         jLabel65.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel65.setForeground(new java.awt.Color(224, 236, 255));
@@ -301,7 +365,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel66.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel66.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel66.setText("00327-30747-71568-AAOEM ");
+        jLabel66.setText("00330-54144-09645-AAOEM");
 
         jLabel67.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel67.setForeground(new java.awt.Color(224, 236, 255));
@@ -309,7 +373,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
 
         jLabel68.setFont(new java.awt.Font("Segoe UI Historic", 0, 14)); // NOI18N
         jLabel68.setForeground(new java.awt.Color(224, 236, 255));
-        jLabel68.setText("<html>64-bit operating system, <br>x64-based processor </html>");
+        jLabel68.setText("<html>64-bit operating system,<br>x64-based processor </html>");
 
         javax.swing.GroupLayout computerInformationPanel3Layout = new javax.swing.GroupLayout(computerInformationPanel3);
         computerInformationPanel3.setLayout(computerInformationPanel3Layout);
@@ -342,7 +406,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
                     .addGroup(computerInformationPanel3Layout.createSequentialGroup()
                         .addComponent(jLabel51)
                         .addGap(34, 34, 34)))
-                .addGap(0, 44, Short.MAX_VALUE))
+                .addGap(0, 42, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, computerInformationPanel3Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(computerInformationPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -351,7 +415,7 @@ public class ReportProblemFragment extends javax.swing.JPanel {
                         .addGap(91, 91, 91))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, computerInformationPanel3Layout.createSequentialGroup()
                         .addComponent(jLabel52)
-                        .addGap(106, 106, 106))))
+                        .addGap(108, 108, 108))))
         );
         computerInformationPanel3Layout.setVerticalGroup(
             computerInformationPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -394,46 +458,61 @@ public class ReportProblemFragment extends javax.swing.JPanel {
                 .addGroup(computerInformationPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel65)
                     .addComponent(jLabel68))
-                .addContainerGap(305, Short.MAX_VALUE))
+                .addContainerGap(301, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(computerInformationPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGap(38, 38, 38)
+                .addComponent(computerInformationPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(12, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jPanel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(0, 0, 0))
         );
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(61, 61, 61)
-                        .addComponent(jLabel9)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jLabel1))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(28, 28, 28)
-                        .addComponent(computerPagePanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(computerPagePanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(18, 18, 18)
-                .addComponent(computerInformationPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(56, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addContainerGap(81, Short.MAX_VALUE)
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(43, 43, 43))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addComponent(computerPagePanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(24, 24, 24)
-                        .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel1)
-                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(computerPagePanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addComponent(computerInformationPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(72, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
+                .addGap(0, 26, Short.MAX_VALUE)
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         jScrollPane2.setViewportView(jPanel2);
@@ -562,7 +641,11 @@ public class ReportProblemFragment extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel68;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private com.mycompany.techtrouble.ReportPanel reportPanel1;
